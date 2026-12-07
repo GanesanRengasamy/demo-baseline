@@ -44,13 +44,16 @@
     "vitest": "^3.2.7"
   },
   "scripts": {
+    "predev": "npm run fixtures:history",
     "dev": "vite",
     "start": "vite",
+    "prebuild": "npm run fixtures:history",
     "build": "vite build",
     "preview": "vite preview",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint ."
+    "fixtures:history": "node scripts/generate-asset-history.mjs"
   },
   "browserslist": {
     "production": [
