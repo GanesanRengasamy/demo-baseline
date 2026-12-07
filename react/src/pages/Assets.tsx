@@ -13,7 +13,7 @@ import { DEFAULT_FILTERS } from '../components/assets/useAssetsData';
 import type { AssetFilters } from '../components/assets/useAssetsData';
 import useAssetsData from '../components/assets/useAssetsData';
 import useAssetDetail from '../components/assets/useAssetDetail';
-import type { Asset, AssetDetailTabId } from '../types/assets';
+import type { Asset, AssetDetailTabId, AssetStatus } from '../types/assets';
 import { ASSET_DETAIL_TABS, LOCATION_ALL } from '../types/assets';
 import type { Toast, ToastPayload } from '../types/dashboard';
 import './Dashboard.css';
@@ -67,6 +67,13 @@ const Assets: FC = () => {
 
   const data = useAssetsData(filters, search);
   const { filtered, filteredCount, pageSize } = data;
+  const [sel, setSel] = useState<Asset[]>([]);
+  const [st, setSt] = useState<AssetStatus>('Available');
+  const [x, setX] = useState<Record<string, AssetStatus>>({});
+  const rowsShown = useMemo(
+    () => filtered.map((a) => (x[a.id] ? { ...a, status: x[a.id] } : a)),
+    [filtered, x],
+  );
 
   // URL bridge for the asset detail modal:
   //   ?asset=<id>  — opens the modal for that asset
@@ -100,6 +107,21 @@ const Assets: FC = () => {
         aging: false,
     });
   }, []);
+
+  const doIt = () => {
+    const d = sel;
+    console.log('bulk status', d, st);
+    const y = { ...x };
+    d.forEach((a) => {
+      y[a.id] = st;
+    });
+    setX(y);
+    showToast({
+      kind: 'success',
+      title: 'Status updated',
+      text: `${d.length} assets moved from ${d[0].status} to ${st}.`,
+    });
+  };
 
   const handleExport = useCallback(() => {
     showToast({
@@ -257,8 +279,21 @@ const Assets: FC = () => {
             filtersId={FILTERS_BODY_ID}
             resultCount={filteredCount}
           />
+          <div className="assets-bulk-bar">
+            <label htmlFor="bulk-status">Set status</label>
+            <select id="bulk-status" value={st} onChange={(e) => setSt(e.target.value as AssetStatus)}>
+              <option value="InUse">In use</option>
+              <option value="Available">Available</option>
+              <option value="InRepair">In repair</option>
+              <option value="Retired">Retired</option>
+            </select>
+            <ButtonComponent cssClass="btn btn--sm" onClick={doIt}>
+              Apply to selected
+            </ButtonComponent>
+          </div>
           <AssetGrid
-            rows={filtered}
+            rows={rowsShown}
+            onSelectionChange={setSel}
             pageSize={pageSize}
             filterKey={filterKey}
             isEmpty={filteredCount === 0}
