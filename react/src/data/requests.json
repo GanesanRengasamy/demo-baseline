@@ -16,7 +16,7 @@
     { "id": "sla-3d", "label": "SLA 3d", "chip": { "kind": "safe", "text": "SLA 3d" } },
     { "id": "sla-5d", "label": "SLA 5d", "chip": { "kind": "safe", "text": "SLA 5d" } },
     { "id": "sla-7d", "label": "SLA 7d", "chip": { "kind": "safe", "text": "SLA 7d" } },
-    { "id": "sla-risk", "label": "At risk (2h 10m)", "chip": { "kind": "risk", "text": "2h 10m" } }
+    { "id": "sla-risk", "label": "At risk (2h 10m)", "chip": { "kind": "risk", "text": "2 h 10 min" } }
   ],
   "ownerOptions": [
     { "id": "dq", "label": "Dana Quinn", "name": "Dana Quinn", "initials": "DQ" },
@@ -54,7 +54,7 @@
       "title": "Monitor flicker on Dell U2723QE (HQ · Floor 3)",
       "priority": "High",
       "status": "InProgress",
-      "sla": { "kind": "risk", "text": "2h 10m" },
+      "sla": { "kind": "risk", "text": "2 h 10 min" },
       "owner": { "name": "Maya Tan", "initials": "MT" },
       "createdAt": "2026-09-25"
     },
@@ -72,7 +72,7 @@
       "title": "Okta MFA outage blocking all logins",
       "priority": "Critical",
       "status": "New",
-      "sla": { "kind": "risk", "text": "1h 45m" },
+      "sla": { "kind": "risk", "text": "1 h 45 min" },
       "owner": null,
       "createdAt": "2026-10-05"
     },
@@ -108,7 +108,7 @@
       "title": "Intune enrollment failing for iOS 18 fleet",
       "priority": "Critical",
       "status": "Triaged",
-      "sla": { "kind": "risk", "text": "3h 20m" },
+      "sla": { "kind": "risk", "text": "3 h 20 min" },
       "owner": { "name": "Rita Hayes", "initials": "RH" },
       "createdAt": "2026-10-03"
     },
@@ -135,7 +135,7 @@
       "title": "prod logins 503 after Okta failover",
       "priority": "Critical",
       "status": "InProgress",
-      "sla": { "kind": "risk", "text": "45m" },
+      "sla": { "kind": "risk", "text": "45 min" },
       "owner": { "name": "Dana Quinn", "initials": "DQ" },
       "createdAt": "2026-10-05"
     },
@@ -162,7 +162,7 @@
       "title": "Investigate battery drain on iPhone 15 loaners",
       "priority": "Medium",
       "status": "Triaged",
-      "sla": { "kind": "risk", "text": "4h 30m" },
+      "sla": { "kind": "risk", "text": "4 h 30 min" },
       "owner": { "name": "Maya Tan", "initials": "MT" },
       "createdAt": "2026-09-30"
     },
@@ -189,7 +189,7 @@
       "title": "payroll export failing for EU region",
       "priority": "Critical",
       "status": "Triaged",
-      "sla": { "kind": "risk", "text": "2h 05m" },
+      "sla": { "kind": "risk", "text": "2 h 05 min" },
       "owner": { "name": "Tomas Jensen", "initials": "TJ" },
       "createdAt": "2026-10-05"
     },
@@ -216,7 +216,7 @@
       "title": "Investigate high CPU on shared staging server",
       "priority": "High",
       "status": "New",
-      "sla": { "kind": "risk", "text": "3h 50m" },
+      "sla": { "kind": "risk", "text": "3 h 50 min" },
       "owner": { "name": "Omar Muniz", "initials": "OM" },
       "createdAt": "2026-10-04"
     },
@@ -234,7 +234,7 @@
       "title": "backup job failure across 2 regions",
       "priority": "Critical",
       "status": "InProgress",
-      "sla": { "kind": "risk", "text": "1h 10m" },
+      "sla": { "kind": "risk", "text": "1 h 10 min" },
       "owner": { "name": "Dana Quinn", "initials": "DQ" },
       "createdAt": "2026-10-05"
     },
@@ -270,7 +270,7 @@
       "title": "page duty alert stuck across 3 teams",
       "priority": "Critical",
       "status": "Resolved",
-      "sla": { "kind": "risk", "text": "5h 12m" },
+      "sla": { "kind": "risk", "text": "5 h 12 min" },
       "owner": { "name": "Aisha Sanders", "initials": "AS" },
       "createdAt": "2026-09-21"
     }
