@@ -17,6 +17,7 @@
     "@syncfusion/ej2-react-navigations": "^34.1.29",
     "@syncfusion/ej2-react-notifications": "^34.1.29",
     "@syncfusion/ej2-react-popups": "^34.1.29",
+    "lodash": "4.17.20",
     "lucide-react": "^0.469.0",
     "prop-types": "^15.8.1",
     "react": "^19.3.0",

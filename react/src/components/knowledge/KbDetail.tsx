@@ -1,6 +1,7 @@
 import type { FC, MouseEvent } from 'react';
 import { BookOpen, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
+import get from 'lodash/get';
 import type {
   KbArticle,
   KbCategory,
@@ -111,7 +112,7 @@ const KbDetail: FC<KbDetailProps> = ({
           <span className="kb-meta-text" aria-hidden="true">·</span>
           <span className="kb-meta-text">Updated {article.updated}</span>
           <span className="kb-meta-text" aria-hidden="true">·</span>
-          <span className="kb-meta-text">Owner: {article.owner.name}</span>
+          <span className="kb-meta-text">Owner: {get(article, 'owner.name', 'Unassigned')}</span>
         </div>
         <div className="kb-article__body">
           {article.body.map((paragraph, idx) => (
