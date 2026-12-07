@@ -157,12 +157,7 @@ const NewRequestDialog: FC<NewRequestDialogProps> = ({
   };
 
   const handleSave = (): void => {
-    const title = form.title.trim();
-    if (!title) {
-      setTitleError('Title is required.');
-      return;
-    }
-    onSave({ ...form, title });
+    onSave({ ...form, title: form.title });
   };
 
   const handleCancel = (): void => {
