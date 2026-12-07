@@ -1,12 +1,22 @@
 import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
 import requestsFixture from '../../data/requests.json';
+import assetsFixture from '../../data/assets.json';
+import { isAssetWarrantyExpiring } from '../assets/warranty';
 import type { DashboardFixture } from '../../types/dashboard';
 import type { RequestsFixture } from '../../types/requests';
 
 /** Number of requests whose SLA chip is flagged at risk. */
 export function countSlaAtRisk(fixture: RequestsFixture): number {
   return fixture.requests.filter((r) => r.sla && r.sla.kind === 'risk').length;
+}
+
+/** Number of assets whose warranty ends within the next 30 days. */
+export function countWarrantyExpiring(
+  assets: { id: string }[],
+  now: Date = new Date(),
+): number {
+  return assets.filter((a) => isAssetWarrantyExpiring(a.id, now)).length;
 }
 
 /**
@@ -83,9 +93,24 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
     // The SLA at risk tile is derived from the live request data
     // rather than the static fixture value.
     const slaAtRisk = countSlaAtRisk(requestsFixture as unknown as RequestsFixture);
-    const kpis = fixture.kpis.map((kpi) =>
-      kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
+    const warrantyExpiring = countWarrantyExpiring(
+      (assetsFixture as unknown as { assets: { id: string }[] }).assets,
     );
+    const kpis = [
+      ...fixture.kpis.map((kpi) =>
+        kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
+      ),
+      {
+        id: 'warrantyExpiring' as const,
+        label: 'Warranty expiring',
+        value: warrantyExpiring,
+        delta: '',
+        note: 'Next 30 days',
+        icon: 'shield-alert' as const,
+        iconVariant: 'warning' as const,
+        title: 'Assets whose warranty ends within 30 days',
+      },
+    ];
 
     return {
       kpis,

@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 import { useAssetsData, DEFAULT_FILTERS } from '../components/assets/useAssetsData';
 import { LOCATION_ALL } from '../types/assets';
 
-const ALL = { status: [], type: [], location: LOCATION_ALL, aging: false } as const;
+const ALL = { status: [], type: [], location: LOCATION_ALL, aging: false, warrantyExpiring: false } as const;
 
 describe('useAssetsData', () => {
   it('counts every asset once per status', () => {
