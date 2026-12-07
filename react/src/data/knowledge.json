@@ -10,7 +10,7 @@
       "revision": "Rev 3.2",
       "owner": { "name": "Neil Iyer", "initials": "NI" },
       "body": [
-        "Use this procedure whenever custody of a tagged asset changes. Complete the digital handover form, capture both signatures, and generate the PDF receipt before updating inventory status.",
+        "<strong>Use this procedure whenever custody of a tagged asset changes.</strong> Complete the digital handover form, capture both signatures, and generate the PDF receipt before updating inventory status.",
         "Required fields: asset tag, from/to identity, reason (Onboarding, Transfer, Offboarding, Loan), condition notes, accessories checklist, and dual acknowledgement.",
         "Validation: recipient cannot match donor; condition notes required when status is Damaged; at least one accessory or “None” must be selected.",
         "After submit, the system writes a timeline event, links the PDF under Documents, and notifies both parties. Sample AI can draft condition notes — always review before signing."
