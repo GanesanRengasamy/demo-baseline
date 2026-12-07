@@ -270,11 +270,6 @@ interface TimelinePanelProps {
 }
 
 const TimelinePanel: FC<TimelinePanelProps> = ({ events, onAttachment }) => {
-  if (events.length === 0) {
-    return (
-      <div className="asset-detail__empty">No timeline events recorded.</div>
-    );
-  }
   // The fixture ships events newest-first; sort defensively so a
   // re-ordered fixture still renders chronologically newest first.
   const sorted = useMemo(
@@ -282,6 +277,11 @@ const TimelinePanel: FC<TimelinePanelProps> = ({ events, onAttachment }) => {
       [...events].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)),
     [events],
   );
+  if (events.length === 0) {
+    return (
+      <div className="asset-detail__empty">No timeline events recorded.</div>
+    );
+  }
   return (
     <ol className="timeline" aria-label="Asset timeline">
       {sorted.map((event, idx) => (

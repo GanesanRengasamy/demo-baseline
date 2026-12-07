@@ -116,29 +116,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
  */
 export function useTheme(): UseThemeResult {
   const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    // Fallback for components that mount before the provider (e.g.
-    // a stray test render) — give them a local-only theme so they
-    // don't crash. Production mounts always wrap the tree in
-    // <ThemeProvider>, so this branch is rarely hit.
-    const [theme, setThemeState] = useState<Theme>(readInitialTheme);
-    useEffect(() => {
-      applyTheme(theme);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, theme);
-      } catch (_) {
-        // ignore
-      }
-    }, [theme]);
-    const toggle = useCallback(() => {
-      setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    }, []);
-    const setTheme = useCallback((next: Theme) => {
-      setThemeState(next === 'dark' ? 'dark' : 'light');
-    }, []);
-    return { theme, toggle, setTheme };
-  }
-  return ctx;
+  // Local fallback for components that mount before the provider (e.g.
+  // a stray test render). Hooks always run in the same order; the
+  // fallback state is only applied when there is no provider.
+  const [theme, setThemeState] = useState<Theme>(readInitialTheme);
+  useEffect(() => {
+    if (ctx) return;
+    applyTheme(theme);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }, [ctx, theme]);
+  const toggle = useCallback(() => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next === 'dark' ? 'dark' : 'light');
+  }, []);
+  return ctx ?? { theme, toggle, setTheme };
 }
 
 export default useTheme;
