@@ -1,10 +1,11 @@
-import type { FC } from 'react';
+import type { FC, KeyboardEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   AlarmClock,
   FileSignature,
   Hourglass,
   Inbox,
+  ShieldAlert,
 } from 'lucide-react';
 import type { Kpi, KpiIconName, KpiId } from '../../types/dashboard';
 import './KpiCard.css';
@@ -18,6 +19,7 @@ const ICON_MAP: Record<KpiIconName, LucideIcon> = {
   'alarm-clock': AlarmClock,
   hourglass: Hourglass,
   'file-signature': FileSignature,
+  'shield-alert': ShieldAlert,
 };
 
 function getIconComponent(name: KpiIconName): LucideIcon {
@@ -43,6 +45,9 @@ export interface KpiCardProps {
  */
 const KpiCard: FC<KpiCardProps> = ({ kpi, onActivate }) => {
   const Icon = getIconComponent(kpi.icon);
+  // Only the warranty tile drills through; existing tiles stay inert.
+  const interactive = kpi.id === 'warrantyExpiring' && Boolean(onActivate);
+  const activate = () => onActivate?.(kpi.id);
 
   return (
     <div
@@ -50,6 +55,19 @@ const KpiCard: FC<KpiCardProps> = ({ kpi, onActivate }) => {
       role="listitem"
       data-kpi={kpi.id}
       title={kpi.title}
+      {...(interactive
+        ? {
+            tabIndex: 0,
+            style: { cursor: 'pointer' },
+            onClick: activate,
+            onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activate();
+              }
+            },
+          }
+        : {})}
       aria-label={`${kpi.label}: ${kpi.value}. ${kpi.note ?? ''}`.trim()}
     >
       <div className="e-card-header kpi-card__header">

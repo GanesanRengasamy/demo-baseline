@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import type { FC } from 'react';
 import PageHeader from '../components/PageHeader';
+import { useNavigate } from 'react-router-dom';
 import KpiStrip from '../components/dashboard/KpiStrip';
 import RequestVolumeChart from '../components/dashboard/RequestVolumeChart';
 import SlaHealthChart from '../components/dashboard/SlaHealthChart';
@@ -46,6 +47,7 @@ function safeClipboardWrite(text: string): Promise<void> {
  * icon button (re-derives fixtures).
  */
 const Dashboard: FC = () => {
+  const navigate = useNavigate();
   const { theme } = useTheme();
   const themeKey = readThemeKey(theme);
 
@@ -70,13 +72,17 @@ const Dashboard: FC = () => {
 
   const handleKpiActivate = useCallback(
     (kpiId: KpiId) => {
+      if (kpiId === 'warrantyExpiring') {
+        navigate('/assets?filter=warranty_expiring');
+        return;
+      }
       showToast({
         kind: 'info',
         title: `Drill into ${kpiId}`,
         text: 'Navigation hint: ?drill=' + kpiId,
       });
     },
-    [showToast],
+    [showToast, navigate],
   );
 
   const handleRefresh = useCallback(() => {

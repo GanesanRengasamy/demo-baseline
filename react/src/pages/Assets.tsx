@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FC } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -60,10 +60,24 @@ function parseTabParam(value: string | null): AssetDetailTabId {
 const Assets: FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [filters, setFilters] = useState<AssetFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<AssetFilters>(() => ({
+    ...DEFAULT_FILTERS,
+    warrantyExpiring: searchParams.get('filter') === 'warranty_expiring',
+  }));
   const [search, setSearch] = useState<string>('');
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<Toast | null>(null);
+
+  // Keep ?filter=warranty_expiring in sync with the quick filter.
+  const warrantyParam = searchParams.get('filter') === 'warranty_expiring';
+  useEffect(() => {
+    if (warrantyParam === filters.warrantyExpiring) return;
+    const next = new URLSearchParams(searchParams);
+    if (filters.warrantyExpiring) next.set('filter', 'warranty_expiring');
+    else next.delete('filter');
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.warrantyExpiring]);
 
   const data = useAssetsData(filters, search);
   const { filtered, filteredCount, pageSize } = data;
@@ -98,6 +112,7 @@ const Assets: FC = () => {
         type: [],
         location: LOCATION_ALL,
         aging: false,
+        warrantyExpiring: false,
     });
   }, []);
 
