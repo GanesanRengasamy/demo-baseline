@@ -58,6 +58,7 @@ import {
   Tablet,
   Webcam,
 } from 'lucide-react';
+import AssetTimeline from './AssetTimeline';
 import './assets.css';
 
 export interface AssetDetailModalProps {
@@ -258,73 +259,6 @@ const IdentityColumn: FC<IdentityColumnProps> = ({ asset, viewModel }) => {
   );
 };
 
-/* ============================================================================
-   Sub-component: TimelinePanel
-   Renders the `Timeline` tab body as an ordered list of
-   `AssetTimelineEvent`s, newest-first. Each event shows its
-   timestamp, actor, title, optional note, and any attachments.
-   ========================================================================= */
-interface TimelinePanelProps {
-  events: AssetTimelineEvent[];
-  onAttachment: (doc: AssetDocument) => void;
-}
-
-const TimelinePanel: FC<TimelinePanelProps> = ({ events, onAttachment }) => {
-  // The fixture ships events newest-first; sort defensively so a
-  // re-ordered fixture still renders chronologically newest first.
-  const sorted = useMemo(
-    () =>
-      [...events].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)),
-    [events],
-  );
-  if (events.length === 0) {
-    return (
-      <div className="asset-detail__empty">No timeline events recorded.</div>
-    );
-  }
-  return (
-    <ol className="timeline" aria-label="Asset timeline">
-      {sorted.map((event, idx) => (
-        <li className="timeline__item" key={`${event.at}-${idx}`}>
-          <div className="timeline__rail" aria-hidden="true">
-            <span className="timeline__dot" />
-          </div>
-          <div className="timeline__content">
-            <p className="timeline__title">{event.title}</p>
-            <p className="timeline__meta">
-              {formatDate(event.at)} · {event.actor}
-            </p>
-            {event.note ? (
-              <p className="timeline__note">{event.note}</p>
-            ) : null}
-            {event.attachments && event.attachments.length > 0 ? (
-              <ul className="timeline__attachments">
-                {event.attachments.map((att) => (
-                  <li key={att.id} className="timeline__attachment">
-                    <button
-                      type="button"
-                      className="timeline__attachment-link"
-                      onClick={() =>
-                        onAttachment({
-                          ...att,
-                          view: true,
-                        })
-                      }
-                      aria-label={`Open ${att.name}`}
-                    >
-                      <FileText size={14} strokeWidth={1.75} aria-hidden="true" />
-                      <span>{att.name}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-};
 
 /* ============================================================================
    Sub-component: DocumentsPanel
@@ -484,7 +418,7 @@ const ModalBody: FC<ModalBodyProps> = ({
           id={`asset-detail-panel-${activeTab}`}
           hidden={activeTab !== 'timeline'}
         >
-          <TimelinePanel
+          <AssetTimeline
             events={events}
             onAttachment={(doc) => onOpenPdf(doc)}
           />
