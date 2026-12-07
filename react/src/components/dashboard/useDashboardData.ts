@@ -1,6 +1,13 @@
 import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
+import requestsFixture from '../../data/requests.json';
 import type { DashboardFixture } from '../../types/dashboard';
+import type { RequestsFixture } from '../../types/requests';
+
+/** Number of requests whose SLA chip is flagged at risk. */
+export function countSlaAtRisk(fixture: RequestsFixture): number {
+  return fixture.requests.filter((r) => r.sla && r.sla.kind === 'risk').length;
+}
 
 /**
  * List of keys the dashboard consumes from the fixture. A missing key
@@ -73,8 +80,15 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
       0,
     );
 
+    // The SLA at risk tile is derived from the live request data
+    // rather than the static fixture value.
+    const slaAtRisk = countSlaAtRisk(requestsFixture as unknown as RequestsFixture);
+    const kpis = fixture.kpis.map((kpi) =>
+      kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
+    );
+
     return {
-      kpis: fixture.kpis,
+      kpis,
       volume: fixture.volume,
       sla: fixture.sla,
       slaCount,
