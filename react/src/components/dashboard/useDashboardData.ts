@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
 import requestsFixture from '../../data/requests.json';
 import assetsFixture from '../../data/assets.json';
-import { isAssetWarrantyExpiring } from '../assets/warranty';
+import { WARRANTY_WINDOW_DAYS, isAssetWarrantyExpiring } from '../assets/warranty';
 import type { DashboardFixture } from '../../types/dashboard';
 import type { RequestsFixture } from '../../types/requests';
 
@@ -105,10 +105,10 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
         label: 'Warranty expiring',
         value: warrantyExpiring,
         delta: '',
-        note: 'Next 30 days',
+        note: `Next ${WARRANTY_WINDOW_DAYS} days`,
         icon: 'shield-alert' as const,
         iconVariant: 'warning' as const,
-        title: 'Assets whose warranty ends within 30 days',
+        title: `Assets whose warranty ends within ${WARRANTY_WINDOW_DAYS} days`,
       },
     ];
 

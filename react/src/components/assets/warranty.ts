@@ -1,6 +1,6 @@
 import assetDetailFixture from '../../data/assetDetail.json';
 
-export const WARRANTY_EXPIRING_DAYS = 30;
+export const WARRANTY_WINDOW_DAYS = 30;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 function utcDay(date: Date): number {
@@ -17,7 +17,7 @@ export function isWarrantyExpiringSoon(
   const ends = Date.UTC(y, m - 1, d);
   if (Number.isNaN(ends)) return false;
   const diffDays = Math.round((ends - utcDay(now)) / MS_PER_DAY);
-  return diffDays >= 0 && diffDays <= WARRANTY_EXPIRING_DAYS;
+  return diffDays >= 0 && diffDays <= WARRANTY_WINDOW_DAYS;
 }
 
 const details = (assetDetailFixture as unknown as {
