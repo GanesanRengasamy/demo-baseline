@@ -8,7 +8,7 @@ import type { RequestsFixture } from '../../types/requests';
 
 /** Number of requests whose SLA chip is flagged at risk. */
 export function countSlaAtRisk(fixture: RequestsFixture): number {
-  return fixture.requests.filter((r) => r.sla && r.sla.kind === 'risk').length;
+  return fixture.requests.filter((r) => r.status !== 'Resolved' && r.sla && r.sla.kind === 'risk').length;
 }
 
 /** Number of assets whose warranty ends within the next 30 days. */
