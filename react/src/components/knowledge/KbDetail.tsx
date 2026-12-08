@@ -116,7 +116,7 @@ const KbDetail: FC<KbDetailProps> = ({
         </div>
         <div className="kb-article__body">
           {article.body.map((paragraph, idx) => (
-            <p key={idx} dangerouslySetInnerHTML={{ __html: paragraph }} />
+            <p key={idx}>{paragraph}</p>
           ))}
         </div>
         <div className="feedback-row">
