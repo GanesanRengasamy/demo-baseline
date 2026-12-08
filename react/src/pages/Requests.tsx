@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { FC } from 'react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
-import { Plus } from 'lucide-react';
+import { CheckCheck, Plus } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import RequestsToolbar from '../components/requests/RequestsToolbar';
 import KanbanBoard from '../components/requests/KanbanBoard';
@@ -55,6 +55,7 @@ const Requests: FC = () => {
     setSearch,
     addRequest,
     moveRequest,
+    markAllDone,
     columnOptions,
     priorityOptions,
     slaOptions,
@@ -115,20 +116,51 @@ const Requests: FC = () => {
     [addRequest, showToast],
   );
 
+  const hasOpenRequests = useMemo(
+    () => rows.some((r) => r.status !== 'Resolved'),
+    [rows],
+  );
+
+  const handleMarkAllDone = useCallback(() => {
+    markAllDone();
+    setLiveMessage('All open requests marked as done');
+    showToast({
+      kind: 'success',
+      title: 'All open requests marked as done',
+      text: 'Saved locally — refresh the page to drop this change.',
+    });
+  }, [markAllDone, showToast]);
+
   const pageHeaderActions = (
-    <ButtonComponent
-      cssClass="btn btn--primary page-header__btn"
-      onClick={openDialog}
-      aria-label="Create a new request"
-    >
-      <Plus
-        size={16}
-        strokeWidth={1.75}
-        aria-hidden="true"
-        style={{ marginRight: 6, verticalAlign: '-2px' }}
-      />
-      New request
-    </ButtonComponent>
+    <>
+      <ButtonComponent
+        cssClass="btn btn--secondary page-header__btn"
+        onClick={handleMarkAllDone}
+        disabled={!hasOpenRequests}
+        aria-label="Mark all open requests as done"
+      >
+        <CheckCheck
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          style={{ marginRight: 6, verticalAlign: '-2px' }}
+        />
+        Mark all as done
+      </ButtonComponent>
+      <ButtonComponent
+        cssClass="btn btn--primary page-header__btn"
+        onClick={openDialog}
+        aria-label="Create a new request"
+      >
+        <Plus
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          style={{ marginRight: 6, verticalAlign: '-2px' }}
+        />
+        New request
+      </ButtonComponent>
+    </>
   );
 
   return (

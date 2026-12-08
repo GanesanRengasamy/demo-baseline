@@ -82,6 +82,8 @@ export interface UseRequestsDataResult {
    * status.
    */
   moveRequest: (id: string, to: RequestStatus) => void;
+  /** Marks every open (non-Resolved) request as Resolved. */
+  markAllDone: () => void;
   /** The next id the next `addRequest` call will assign. */
   nextId: string;
   /** Lookup tables consumed by the toolbar and the dialog. */
@@ -268,6 +270,18 @@ export function useRequestsData(
     [],
   );
 
+  const markAllDone = useCallback(() => {
+    setRows((prev) => {
+      let mutated = false;
+      const next = prev.map((row) => {
+        if (row.status === 'Resolved') return row;
+        mutated = true;
+        return { ...row, status: 'Resolved' as RequestStatus };
+      });
+      return mutated ? next : prev;
+    });
+  }, []);
+
   return {
     rows,
     filtered,
@@ -280,6 +294,7 @@ export function useRequestsData(
     setSearch,
     addRequest,
     moveRequest,
+    markAllDone,
     nextId,
     columnOptions: fixture.columnOptions,
     priorityOptions: fixture.priorityOptions,
