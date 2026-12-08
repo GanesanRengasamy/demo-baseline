@@ -11,13 +11,22 @@ describe('useAssetsData', () => {
     expect(sum).toBe(result.current.total);
   });
 
-  it('applies the default In use / Available and Laptop / Monitor filters', () => {
+  it('applies the default Laptop / Monitor filters with all statuses', () => {
     const { result } = renderHook(() => useAssetsData(DEFAULT_FILTERS));
     expect(result.current.filteredCount).toBeGreaterThan(0);
     for (const row of result.current.filtered) {
-      expect(['InUse', 'Available']).toContain(row.status);
       expect(['Laptop', 'Monitor']).toContain(row.type);
     }
+  });
+
+  it('filters to only InRepair assets when InRepair is selected', () => {
+    const { result } = renderHook(() =>
+      useAssetsData({ ...DEFAULT_FILTERS, status: ['InRepair'] }),
+    );
+    expect(result.current.filteredCount).toBeGreaterThan(0);
+    expect(result.current.filtered.every((r) => r.status === 'InRepair')).toBe(
+      true,
+    );
   });
 
   it('filters by a single status', () => {
