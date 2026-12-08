@@ -67,10 +67,7 @@ export interface AssetsFixture {
  * `Available` are checked by default; `In repair` is unchecked. Mirrors the `checked` attributes on
  * `prototype/index.html`'s `#view-assets` Status checkboxes.
  */
-export const DEFAULT_STATUS_CHECKED: readonly AssetStatus[] = [
-  'InUse',
-  'Available',
-];
+export const DEFAULT_STATUS_CHECKED: readonly AssetStatus[] = [];
 
 /**
  * The Type filter the prototype seeds with: `Laptop` and `Monitor`
