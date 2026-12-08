@@ -1,5 +1,7 @@
-import { renderHook } from '@testing-library/react';
+import { renderHook, render, screen, fireEvent } from '@testing-library/react';
+import { createElement } from 'react';
 import { useAssetsData, DEFAULT_FILTERS } from '../components/assets/useAssetsData';
+import AssetFilterRail from '../components/assets/AssetFilterRail';
 import { LOCATION_ALL } from '../types/assets';
 
 const ALL = { status: [], type: [], location: LOCATION_ALL, aging: false } as const;
@@ -11,11 +13,10 @@ describe('useAssetsData', () => {
     expect(sum).toBe(result.current.total);
   });
 
-  it('applies the default In use / Available and Laptop / Monitor filters', () => {
+  it('applies the default Laptop / Monitor filters with all statuses shown', () => {
     const { result } = renderHook(() => useAssetsData(DEFAULT_FILTERS));
     expect(result.current.filteredCount).toBeGreaterThan(0);
     for (const row of result.current.filtered) {
-      expect(['InUse', 'Available']).toContain(row.status);
       expect(['Laptop', 'Monitor']).toContain(row.type);
     }
   });
@@ -36,5 +37,33 @@ describe('useAssetsData', () => {
     const lower = renderHook(() => useAssetsData({ ...ALL, status: [], type: [] }, 'macbook')).result.current;
     expect(upper.filteredCount).toBeGreaterThan(0);
     expect(lower.filteredCount).toBe(upper.filteredCount);
+  });
+
+  it('selecting "In repair" in AssetFilterRail filters to only InRepair assets', () => {
+    const { result } = renderHook(() => useAssetsData(DEFAULT_FILTERS));
+    let latestFilters = DEFAULT_FILTERS;
+    const onChange = (next: typeof DEFAULT_FILTERS) => {
+      latestFilters = next;
+    };
+
+    render(
+      createElement(AssetFilterRail, {
+        filters: DEFAULT_FILTERS,
+        counts: result.current.counts,
+        options: result.current.filterOptions,
+        onChange,
+        onClear: () => {},
+        open: true,
+      }),
+    );
+
+    const inRepairCheckbox = screen.getByRole('checkbox', { name: /In repair/i });
+    expect((inRepairCheckbox as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(inRepairCheckbox);
+
+    expect(latestFilters.status).toEqual(['InRepair']);
+    const { result: filteredResult } = renderHook(() => useAssetsData(latestFilters));
+    expect(filteredResult.current.filteredCount).toBeGreaterThan(0);
+    expect(filteredResult.current.filtered.every((r) => r.status === 'InRepair')).toBe(true);
   });
 });
