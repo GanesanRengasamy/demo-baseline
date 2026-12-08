@@ -21,7 +21,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 280px;
+  /* Cap the list so the Dashboard stays compact; scrolls beyond the cap.
+     Viewport-relative so short screens don't lose the rest of the page. */
+  max-height: min(280px, 40vh);
   overflow-y: auto;
 }
 
