@@ -250,7 +250,7 @@ const KanbanBoard: FC<KanbanBoardProps> = ({
               className="kanban-col__empty"
               data-status={col.key}
             >
-              No tickets match.
+              No requests
             </span>
           );
         })}
