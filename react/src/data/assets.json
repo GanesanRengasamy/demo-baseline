@@ -1181,7 +1181,7 @@
                        "title":  "Dell XPS 13",
                        "sub":  "A-00085 · SN SN-PQR2JV8N20",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1195,7 +1195,7 @@
                        "title":  "HP EliteBook 840",
                        "sub":  "A-00086 · SN SN-OALLGXOO46",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1209,7 +1209,7 @@
                        "title":  "Surface Laptop 5",
                        "sub":  "A-00087 · SN SN-ASAZWRDSUY",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1223,7 +1223,7 @@
                        "title":  "Razer Blade 14",
                        "sub":  "A-00088 · SN SN-KRPIPBYIRH",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1237,7 +1237,7 @@
                        "title":  "Framework Laptop 13",
                        "sub":  "A-00089 · SN SN-6EYQJY665M",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1251,7 +1251,7 @@
                        "title":  "Lenovo Yoga 9i",
                        "sub":  "A-00090 · SN SN-QOR1MQSOEW",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1265,7 +1265,7 @@
                        "title":  "MacBook Pro 14\" (M3)",
                        "sub":  "A-00091 · SN SN-AHPI2L0LZM",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1279,7 +1279,7 @@
                        "title":  "MacBook Air 13\" (M2)",
                        "sub":  "A-00092 · SN SN-KYW0FWXNVF",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1293,7 +1293,7 @@
                        "title":  "ThinkPad T14 Gen 3",
                        "sub":  "A-00093 · SN SN-2ZYOAHVUXE",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1307,7 +1307,7 @@
                        "title":  "ThinkPad X1 Carbon Gen 11",
                        "sub":  "A-00094 · SN SN-KN2MHY3MY3",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1321,7 +1321,7 @@
                        "title":  "Dell XPS 13",
                        "sub":  "A-00095 · SN SN-Y813FWOUR0",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1335,7 +1335,7 @@
                        "title":  "HP EliteBook 840",
                        "sub":  "A-00096 · SN SN-2SY9NGB4BF",
                        "type":  "Laptop",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -1993,7 +1993,7 @@
                        "title":  "Acer ConceptD CP7",
                        "sub":  "A-00143 · SN SN-WDBI3NXUUW",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2007,7 +2007,7 @@
                        "title":  "HP Z27q G3",
                        "sub":  "A-00144 · SN SN-4O377715IW",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2021,7 +2021,7 @@
                        "title":  "Dell UltraSharp 27\"",
                        "sub":  "A-00145 · SN SN-D6E4KZ8J2J",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2035,7 +2035,7 @@
                        "title":  "LG 4K 27\" UltraFine",
                        "sub":  "A-00146 · SN SN-90CCJ9ZX69",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2049,7 +2049,7 @@
                        "title":  "BenQ PD2725U",
                        "sub":  "A-00147 · SN SN-5C8C0107ZG",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2063,7 +2063,7 @@
                        "title":  "Samsung ViewFinity S8",
                        "sub":  "A-00148 · SN SN-4KMAZRIP2S",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2077,7 +2077,7 @@
                        "title":  "Apple Studio Display 27\"",
                        "sub":  "A-00149 · SN SN-49E4MG6BSL",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2091,7 +2091,7 @@
                        "title":  "Eizo FlexScan EV2785",
                        "sub":  "A-00150 · SN SN-S90FALMB8D",
                        "type":  "Monitor",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2469,7 +2469,7 @@
                        "title":  "iPhone 15 Pro",
                        "sub":  "A-00177 · SN SN-18L90BHTQ0",
                        "type":  "Phone",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2483,7 +2483,7 @@
                        "title":  "Pixel 8",
                        "sub":  "A-00178 · SN SN-EPEL7MQMGX",
                        "type":  "Phone",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2497,7 +2497,7 @@
                        "title":  "Galaxy S23",
                        "sub":  "A-00179 · SN SN-ACHMS9BMX1",
                        "type":  "Phone",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2511,7 +2511,7 @@
                        "title":  "Galaxy A55",
                        "sub":  "A-00180 · SN SN-TGF6W6OHHB",
                        "type":  "Phone",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2525,7 +2525,7 @@
                        "title":  "OnePlus 11",
                        "sub":  "A-00181 · SN SN-RYHE79QQ9H",
                        "type":  "Phone",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2833,7 +2833,7 @@
                        "title":  "Keychron K3 Pro",
                        "sub":  "A-00203 · SN SN-ZPM33W4JID",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2847,7 +2847,7 @@
                        "title":  "AirPods Pro 2",
                        "sub":  "A-00204 · SN SN-M7FSR381AS",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2861,7 +2861,7 @@
                        "title":  "Sony WH-1000XM5",
                        "sub":  "A-00205 · SN SN-NZN1NMNG1T",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2875,7 +2875,7 @@
                        "title":  "Bose QC45",
                        "sub":  "A-00206 · SN SN-LIQOLAZINR",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2889,7 +2889,7 @@
                        "title":  "Sennheiser Momentum 4",
                        "sub":  "A-00207 · SN SN-PIFFDV3BHX",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2903,7 +2903,7 @@
                        "title":  "Apple Magic Trackpad",
                        "sub":  "A-00208 · SN SN-74YDAF5PAU",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2917,7 +2917,7 @@
                        "title":  "Logitech MX Keys",
                        "sub":  "A-00209 · SN SN-QQXE5T1FXI",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2931,7 +2931,7 @@
                        "title":  "Webcam C920",
                        "sub":  "A-00210 · SN SN-3S4DRB3Z1B",
                        "type":  "Peripheral",
-                       "status":  "Retired",
+                       "status":  "Available",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2945,8 +2945,7 @@
                           "status":  [
                                          "InUse",
                                          "Available",
-                                         "InRepair",
-                                         "Retired"
+                                         "InRepair"
                                      ],
                           "type":  [
                                        "Laptop",

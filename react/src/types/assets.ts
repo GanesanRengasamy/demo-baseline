@@ -2,7 +2,7 @@
 // `src/data/assets.json` fixture so the JSON import and the React
 // tree agree on the same vocabulary (per the build-assets-page spec).
 
-export type AssetStatus = 'InUse' | 'Available' | 'InRepair' | 'Retired';
+export type AssetStatus = 'InUse' | 'Available' | 'InRepair';
 
 export type AssetType = 'Laptop' | 'Monitor' | 'Phone' | 'Peripheral';
 
@@ -64,8 +64,7 @@ export interface AssetsFixture {
 
 /**
  * The Status filter the prototype seeds with: `In use` and
- * `Available` are checked by default; `In repair` and `Retired` are
- * unchecked. Mirrors the `checked` attributes on
+ * `Available` are checked by default; `In repair` is unchecked. Mirrors the `checked` attributes on
  * `prototype/index.html`'s `#view-assets` Status checkboxes.
  */
 export const DEFAULT_STATUS_CHECKED: readonly AssetStatus[] = [
@@ -215,13 +214,11 @@ export const LIFECYCLE_STEPS: readonly string[] = [
  *   - InUse     → 2 (Assigned)
  *   - Available → 1 (Imaged)
  *   - InRepair  → 3 (Refresh)
- *   - Retired   → 4 (Retired)
  */
 export const ACTIVE_STEP_BY_STATUS: Record<AssetStatus, number> = {
   InUse: 2,
   Available: 1,
   InRepair: 3,
-  Retired: 4,
 };
 
 /**

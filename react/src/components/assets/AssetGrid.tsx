@@ -84,7 +84,6 @@ const ICON_MAP: Record<
  *   Allocated  → Blue   (`e-info` / `--app-status-info-*`)
  *   Available  → Green  (`e-success` / `--app-status-success-*`)
  *   InRepair   → Red    (`e-danger` / `--app-status-danger-*`)
- *   Retired    → Gray   (`e-primary` / `--app-status-neutral-*`)
  *
  * The TypeScript value stays `InUse` (the lifecycle semantic in
  * the JSON fixture), but the chip renders "Allocated" so the
@@ -97,7 +96,6 @@ const STATUS_CHIP: Record<
   InUse: { label: 'Allocated', cssClass: 'e-info' },
   Available: { label: 'Available', cssClass: 'e-success' },
   InRepair: { label: 'In repair', cssClass: 'e-danger' },
-  Retired: { label: 'Retired', cssClass: 'e-primary' },
 };
 
 /* ============================================================================

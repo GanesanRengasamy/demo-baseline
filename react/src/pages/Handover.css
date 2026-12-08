@@ -265,11 +265,6 @@
   color: var(--app-status-warning-fg);
 }
 
-.source-asset-card__chip--retired {
-  background: var(--app-status-neutral-bg);
-  color: var(--app-status-neutral-fg);
-}
-
 .source-asset-card__chip-divider {
   color: var(--color-sf-fg-secondary);
   opacity: 0.6;

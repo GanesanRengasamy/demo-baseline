@@ -21,8 +21,8 @@ describe('useAssetsData', () => {
   });
 
   it('filters by a single status', () => {
-    const { result } = renderHook(() => useAssetsData({ ...ALL, status: ['Retired'], type: [] }));
-    expect(result.current.filteredCount).toBe(result.current.counts.status.Retired);
+    const { result } = renderHook(() => useAssetsData({ ...ALL, status: ['InRepair'], type: [] }));
+    expect(result.current.filteredCount).toBe(result.current.counts.status.InRepair);
   });
 
   it('filters by location', () => {

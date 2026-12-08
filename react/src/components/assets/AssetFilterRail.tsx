@@ -13,7 +13,6 @@ const STATUS_LABEL: Record<AssetStatus, string> = {
   InUse: 'In use',
   Available: 'Available',
   InRepair: 'In repair',
-  Retired: 'Retired',
 };
 
 const TYPE_LABEL: Record<AssetType, string> = {

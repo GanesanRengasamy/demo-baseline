@@ -169,11 +169,10 @@
      dashboard KPI card icons, and the knowledge / requests surface
      badges all pull from these token pairs. Each pair is
      background+foreground so the chip stays legible in both light and
-     dark mode. The four pairs cover the full asset lifecycle:
+     dark mode. The asset statuses map to these pairs:
         Allocated  → blue   (e-info)
         Available  → green  (e-success)
         InRepair   → red    (e-danger)
-        Retired    → gray   (e-primary / neutral)
      ---------------------------------------------------------------------------- */
   --app-status-info-bg: var(--color-sf-bg-info-primary);
   --app-status-info-fg: var(--color-sf-fg-info-primary);

@@ -365,7 +365,6 @@
       e-info    → Allocated (blue)
       e-success → Available (green)
       e-danger  → InRepair  (red)
-      e-primary → Retired   (gray)
    ---------------------------------------------------------------------------- */
 .asset-chip.e-chip-list > .e-chip.e-info {
   background: var(--app-status-info-bg);

@@ -103,7 +103,7 @@ function buildCounts(rows: Asset[], options: AssetFilterOptions): AssetCounts {
       acc[key] = 0;
       return acc;
     },
-    { InUse: 0, Available: 0, InRepair: 0, Retired: 0 } as Record<
+    { InUse: 0, Available: 0, InRepair: 0 } as Record<
       AssetStatus,
       number
     >,

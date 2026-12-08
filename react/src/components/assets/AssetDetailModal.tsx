@@ -118,7 +118,6 @@ const STATUS_CHIP: Record<
   InUse: { label: 'In use', cssClass: 'badge--info' },
   Available: { label: 'Available', cssClass: 'badge--success' },
   InRepair: { label: 'In repair', cssClass: 'badge--danger' },
-  Retired: { label: 'Retired', cssClass: 'badge--neutral' },
 };
 
 /**

@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const types = ['Laptop', 'Monitor', 'Phone', 'Peripheral'];
-const statuses = ['InUse', 'Available', 'InRepair', 'Retired'];
+const statuses = ['InUse', 'Available', 'InRepair'];
 const locations = [
   'HQ · Floor 3',
   'West campus',
@@ -90,30 +90,26 @@ const lastNames = [
 ];
 
 // Per (type, status) row counts. Totals ~210 to match prior density.
-// InUse skews high (the "fleet" in service), Retired is a tail, InRepair
-// is a smaller depot queue. Distribution is balanced across all four
-// types so the matrix is fully populated.
+// InUse skews high (the "fleet" in service), InRepair is a smaller
+// depot queue. Distribution is balanced across all four types so the
+// matrix is fully populated.
 const plan = [
   // Laptops — 96
   { type: 'Laptop',    status: 'InUse',     count: 48 },
-  { type: 'Laptop',    status: 'Available', count: 24 },
+  { type: 'Laptop',    status: 'Available', count: 36 },
   { type: 'Laptop',    status: 'InRepair',  count: 12 },
-  { type: 'Laptop',    status: 'Retired',   count: 12 },
   // Monitors — 54
   { type: 'Monitor',   status: 'InUse',     count: 20 },
-  { type: 'Monitor',   status: 'Available', count: 14 },
+  { type: 'Monitor',   status: 'Available', count: 22 },
   { type: 'Monitor',   status: 'InRepair',  count: 12 },
-  { type: 'Monitor',   status: 'Retired',   count:  8 },
   // Phones — 31
   { type: 'Phone',     status: 'InUse',     count: 10 },
-  { type: 'Phone',     status: 'Available', count:  8 },
+  { type: 'Phone',     status: 'Available', count: 13 },
   { type: 'Phone',     status: 'InRepair',  count:  8 },
-  { type: 'Phone',     status: 'Retired',   count:  5 },
   // Peripherals — 29
   { type: 'Peripheral',status: 'InUse',     count:  8 },
-  { type: 'Peripheral',status: 'Available', count:  8 },
+  { type: 'Peripheral',status: 'Available', count: 16 },
   { type: 'Peripheral',status: 'InRepair',  count:  5 },
-  { type: 'Peripheral',status: 'Retired',   count:  8 },
 ];
 
 // Deterministic PRNG (xorshift32) so the JSON is byte-identical across
