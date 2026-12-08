@@ -1,4 +1,8 @@
-import { act, renderHook } from '@testing-library/react';
+import { createElement } from 'react';
+import { afterEach } from 'vitest';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { vi } from 'vitest';
+import NewRequestDialog from '../components/requests/NewRequestDialog';
 import { useRequestsData } from '../components/requests/useRequestsData';
 import { DEFAULT_NEW_REQUEST } from '../types/requests';
 
@@ -32,5 +36,40 @@ describe('useRequestsData', () => {
     act(() => result.current.moveRequest(card.id, 'Resolved'));
     expect(result.current.rows.find((r) => r.id === card.id)!.status).toBe('Resolved');
     expect(result.current.columnCounts.Resolved).toBe(resolvedBefore + 1);
+  });
+});
+
+describe('NewRequestDialog', () => {
+  afterEach(() => {
+    try {
+      cleanup();
+    } catch {
+      // Syncfusion DialogComponent detaches its portal node on unmount in jsdom
+    }
+    document.body.innerHTML = '';
+  });
+
+  it('shows an error and does not call onSave when title is empty', () => {
+    const onSave = vi.fn();
+    const onClose = vi.fn();
+
+    const target = document.createElement('div');
+    target.className = 'app-shell__main';
+    document.body.appendChild(target);
+
+    render(
+      createElement(NewRequestDialog, {
+        open: true,
+        onClose,
+        onSave,
+        ownerOptions: [],
+        slaOptions: [],
+      }),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save new request' }));
+
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Title is required.');
   });
 });
