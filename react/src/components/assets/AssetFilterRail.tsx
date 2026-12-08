@@ -67,13 +67,10 @@ const AssetFilterRail: FC<AssetFilterRailProps> = ({
   open,
   id,
 }) => {
-  const handleStatusToggle = (status: AssetStatus) =>
+  const handleStatusChange = (status: AssetStatus | 'all') =>
     (e: ChangeEvent<HTMLInputElement>): void => {
-      const checked = e.target.checked;
-      const next = checked
-        ? Array.from(new Set([...filters.status, status]))
-        : filters.status.filter((s) => s !== status);
-      onChange({ ...filters, status: next });
+      if (!e.target.checked) return;
+      onChange({ ...filters, status: status === 'all' ? [] : [status] });
     };
 
   const handleTypeToggle = (type: AssetType) =>
@@ -111,16 +108,27 @@ const AssetFilterRail: FC<AssetFilterRailProps> = ({
         </button>
       </div>
       <div className="filter-rail__body" id={id}>
-        <div className="filter-group" role="group" aria-label="Status">
+        <div className="filter-group" role="radiogroup" aria-label="Status">
           <p className="filter-group__label">Status</p>
+          <label className="filter-option">
+            <input
+              type="radio"
+              name="status"
+              value="all"
+              checked={filters.status.length === 0}
+              onChange={handleStatusChange('all')}
+              aria-label="All statuses"
+            />
+            <span>All</span>
+          </label>
           {options.status.map((s) => (
             <label key={s} className="filter-option">
               <input
-                type="checkbox"
+                type="radio"
                 name="status"
                 value={s}
-                checked={filters.status.includes(s)}
-                onChange={handleStatusToggle(s)}
+                checked={filters.status.length === 1 && filters.status[0] === s}
+                onChange={handleStatusChange(s)}
                 aria-label={`${STATUS_LABEL[s]} (${counts.status[s] ?? 0})`}
               />
               <span>{STATUS_LABEL[s]}</span>
