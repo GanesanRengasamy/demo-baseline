@@ -68,7 +68,7 @@ const RequestsToolbar: FC<RequestsToolbarProps> = ({
         Showing {resultCount} of {totalCount} requests.
       </span>
 
-      {/* <ButtonComponent
+      <ButtonComponent
         cssClass="btn btn--primary btn--sm toolbar__new-request"
         onClick={onNewRequest}
         aria-label="Create a new request"
@@ -80,7 +80,7 @@ const RequestsToolbar: FC<RequestsToolbarProps> = ({
           style={{ marginRight: 6, verticalAlign: '-2px' }}
         />
         New request
-      </ButtonComponent> */}
+      </ButtonComponent>
     </div>
   );
 };
