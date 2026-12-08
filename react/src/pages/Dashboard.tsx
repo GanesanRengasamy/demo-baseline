@@ -24,6 +24,16 @@ function nextToastId(): string {
   return `toast-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 }
 
+function formatDate(date: Date): string {
+  return date.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 function readThemeKey(theme: string): ThemeKey {
   return theme === 'dark' ? 'dark' : 'light';
 }
@@ -52,6 +62,7 @@ const Dashboard: FC = () => {
   const [refreshKey, setRefreshKey] = useState<number>(REFRESH_INITIAL);
   const [activeSeries, setActiveSeries] = useState<string>(FILTER_ALL as unknown as string);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [lastUpdated, setLastUpdated] = useState<Date>(() => new Date());
 
   const data = useDashboardData(refreshKey);
   const slaRiskLimit = data.kpis.find((kpi) => kpi.id === 'sla')?.value ?? 0;
@@ -81,6 +92,7 @@ const Dashboard: FC = () => {
 
   const handleRefresh = useCallback(() => {
     setRefreshKey((k) => k + 1);
+    setLastUpdated(new Date());
     showToast({
       title: 'Dashboard refreshed',
       text: 'Fixtures re-read — refresh #' + (refreshKey + 1),
@@ -140,6 +152,7 @@ const Dashboard: FC = () => {
       <PageHeader
         title="Dashboard"
         description="Live service-request position across volume, SLA health, and the operations assistant."
+        meta={`Last updated ${formatDate(lastUpdated)}`}
         actions={pageActions}
       />
       <div className="page-body dashboard">
