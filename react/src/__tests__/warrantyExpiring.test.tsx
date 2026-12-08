@@ -6,8 +6,10 @@ import useAssetsData, {
 } from '../components/assets/useAssetsData';
 import {
   countWarrantyExpiring,
+  listWarrantyExpiring,
   useDashboardData,
 } from '../components/dashboard/useDashboardData';
+import WarrantyExpiringList from '../components/dashboard/WarrantyExpiringList';
 import { isAssetWarrantyExpiring } from '../components/assets/warranty';
 import { LOCATION_ALL } from '../types/assets';
 
@@ -60,6 +62,35 @@ describe('Warranty expiring KPI', () => {
     render(<KpiStrip kpis={[kpi]} onActivate={onActivate} />);
     fireEvent.click(screen.getByText('Warranty expiring'));
     expect(onActivate).toHaveBeenCalledWith('warrantyExpiring');
+  });
+});
+
+describe('Warranty expiring inline list', () => {
+  const asset = { id: 'A-00125', title: 'Laptop', status: 'InUse', owner: { name: 'Dana' } };
+
+  it('lists only assets in the window and sorts soonest first', () => {
+    expect(listWarrantyExpiring([asset], NOW).map((a) => a.id)).toEqual(['A-00125']);
+    expect(listWarrantyExpiring([asset], NOW)[0].warrantyEndsAt).toBe('2025-06-14');
+    expect(listWarrantyExpiring([asset], new Date(2025, 7, 1))).toEqual([]);
+    expect(listWarrantyExpiring([asset, { ...asset, id: 'none' }], NOW)).toHaveLength(1);
+  });
+
+  it('renders rows with formatted dates and navigates on click', () => {
+    const onViewAll = vi.fn();
+    render(
+      <WarrantyExpiringList
+        assets={listWarrantyExpiring([asset], NOW)}
+        onViewAll={onViewAll}
+      />,
+    );
+    expect(screen.getByText('Ends 2025-06-14')).toBeTruthy();
+    fireEvent.click(screen.getByText('View all'));
+    expect(onViewAll).toHaveBeenCalled();
+  });
+
+  it('renders an empty state', () => {
+    render(<WarrantyExpiringList assets={[]} onViewAll={() => {}} />);
+    expect(screen.getByText(/No warranties end/)).toBeTruthy();
   });
 });
 

@@ -2,7 +2,11 @@ import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
 import requestsFixture from '../../data/requests.json';
 import assetsFixture from '../../data/assets.json';
-import { WARRANTY_WINDOW_DAYS, isAssetWarrantyExpiring } from '../assets/warranty';
+import {
+  WARRANTY_WINDOW_DAYS,
+  getWarrantyEndsAt,
+  isAssetWarrantyExpiring,
+} from '../assets/warranty';
 import type { DashboardFixture } from '../../types/dashboard';
 import type { RequestsFixture } from '../../types/requests';
 
@@ -17,6 +21,31 @@ export function countWarrantyExpiring(
   now: Date = new Date(),
 ): number {
   return assets.filter((a) => isAssetWarrantyExpiring(a.id, now)).length;
+}
+
+export interface WarrantyExpiringAsset {
+  id: string;
+  title: string;
+  status: string;
+  ownerName: string;
+  warrantyEndsAt: string;
+}
+
+/** Assets whose warranty ends within the next 30 days, soonest first. */
+export function listWarrantyExpiring(
+  assets: { id: string; title: string; status: string; owner?: { name: string } }[],
+  now: Date = new Date(),
+): WarrantyExpiringAsset[] {
+  return assets
+    .filter((a) => isAssetWarrantyExpiring(a.id, now))
+    .map((a) => ({
+      id: a.id,
+      title: a.title,
+      status: a.status,
+      ownerName: a.owner?.name ?? '',
+      warrantyEndsAt: getWarrantyEndsAt(a.id) as string,
+    }))
+    .sort((a, b) => a.warrantyEndsAt.localeCompare(b.warrantyEndsAt));
 }
 
 /**
@@ -70,6 +99,8 @@ function assertFixtureShape(fixture: unknown): fixture is DashboardFixture {
 export interface UseDashboardDataResult extends DashboardFixture {
   /** Sum of SLA bucket counts (used by the donut centre label). */
   slaCount: number;
+  /** Assets whose warranty ends in the next 30 days, soonest first. */
+  warrantyExpiringAssets: WarrantyExpiringAsset[];
   /** The refresh counter as read. */
   refreshKey: number;
 }
@@ -93,9 +124,11 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
     // The SLA at risk tile is derived from the live request data
     // rather than the static fixture value.
     const slaAtRisk = countSlaAtRisk(requestsFixture as unknown as RequestsFixture);
-    const warrantyExpiring = countWarrantyExpiring(
-      (assetsFixture as unknown as { assets: { id: string }[] }).assets,
-    );
+    const allAssets = (assetsFixture as unknown as {
+      assets: Parameters<typeof listWarrantyExpiring>[0];
+    }).assets;
+    const warrantyExpiringAssets = listWarrantyExpiring(allAssets);
+    const warrantyExpiring = countWarrantyExpiring(allAssets);
     const kpis = [
       ...fixture.kpis.map((kpi) =>
         kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
@@ -117,6 +150,7 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
       volume: fixture.volume,
       sla: fixture.sla,
       slaCount,
+      warrantyExpiringAssets,
       assistant: fixture.assistant,
       pageActions: fixture.pageActions,
       filters: fixture.filters,

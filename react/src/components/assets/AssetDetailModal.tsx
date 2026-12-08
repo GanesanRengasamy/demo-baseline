@@ -59,6 +59,7 @@ import {
   Webcam,
 } from 'lucide-react';
 import AssetTimeline from './AssetTimeline';
+import { formatDate } from './warranty';
 import './assets.css';
 
 export interface AssetDetailModalProps {
@@ -143,15 +144,6 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/**
- * Format an ISO `YYYY-MM-DD` date. Defensive: returns the input
- * unchanged when it doesn't parse.
- */
-function formatDate(iso: string): string {
-  if (!iso) return '';
-  // Truncate any time component so we always render `YYYY-MM-DD`.
-  return iso.length >= 10 ? iso.slice(0, 10) : iso;
-}
 
 /* ============================================================================
    Sub-component: LifecycleStepper

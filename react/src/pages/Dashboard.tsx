@@ -6,6 +6,7 @@ import KpiStrip from '../components/dashboard/KpiStrip';
 import RequestVolumeChart from '../components/dashboard/RequestVolumeChart';
 import SlaHealthChart from '../components/dashboard/SlaHealthChart';
 import SlaAtRiskGrid from '../components/dashboard/SlaAtRiskGrid';
+import WarrantyExpiringList from '../components/dashboard/WarrantyExpiringList';
 import DashboardToast from '../components/dashboard/DashboardToast';
 import useDashboardData from '../components/dashboard/useDashboardData';
 import useSlaAtRiskRequests from '../components/dashboard/useSlaAtRiskRequests';
@@ -164,6 +165,10 @@ const Dashboard: FC = () => {
               themeKey={themeKey}
             />
         </div>
+        <WarrantyExpiringList
+          assets={data.warrantyExpiringAssets}
+          onViewAll={() => navigate('/assets?filter=warranty_expiring')}
+        />
         <div className="dashboard-sla-grid">
           <SlaAtRiskGrid
             rows={slaRisks.rows}

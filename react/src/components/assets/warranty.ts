@@ -24,6 +24,12 @@ const details = (assetDetailFixture as unknown as {
   details: Record<string, { warrantyEndsAt?: string }>;
 }).details;
 
+/** Format an ISO date as `YYYY-MM-DD` (shared date formatter). */
+export function formatDate(iso: string): string {
+  if (!iso) return '';
+  return iso.length >= 10 ? iso.slice(0, 10) : iso;
+}
+
 export function getWarrantyEndsAt(assetId: string): string | undefined {
   return details[assetId]?.warrantyEndsAt;
 }
