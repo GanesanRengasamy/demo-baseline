@@ -1,0 +1,5 @@
+.dashboard-last-updated {
+  margin: 0;
+  font-size: var(--sf-text-sm);
+  color: var(--color-sf-fg-secondary);
+}

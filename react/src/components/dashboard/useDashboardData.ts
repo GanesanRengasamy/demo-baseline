@@ -72,6 +72,8 @@ export interface UseDashboardDataResult extends DashboardFixture {
   slaCount: number;
   /** The refresh counter as read. */
   refreshKey: number;
+  /** ISO 8601 UTC timestamp of when the dashboard data was loaded. */
+  loadedAt: string;
 }
 
 /**
@@ -82,6 +84,7 @@ export interface UseDashboardDataResult extends DashboardFixture {
  */
 export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult {
   return useMemo<UseDashboardDataResult>(() => {
+    const loadedAt = new Date().toISOString();
     assertFixtureShape(dashboardFixture);
 
     const fixture = dashboardFixture as unknown as DashboardFixture;
@@ -121,6 +124,7 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
       pageActions: fixture.pageActions,
       filters: fixture.filters,
       refreshKey,
+      loadedAt,
     };
   }, [refreshKey]);
 }

@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import PageHeader from '../components/PageHeader';
 import { useNavigate } from 'react-router-dom';
 import KpiStrip from '../components/dashboard/KpiStrip';
+import LastUpdated from '../components/dashboard/LastUpdated';
 import RequestVolumeChart from '../components/dashboard/RequestVolumeChart';
 import SlaHealthChart from '../components/dashboard/SlaHealthChart';
 import SlaAtRiskGrid from '../components/dashboard/SlaAtRiskGrid';
@@ -150,6 +151,7 @@ const Dashboard: FC = () => {
       />
       <div className="page-body dashboard">
         <KpiStrip kpis={data.kpis} onActivate={handleKpiActivate} />
+        <LastUpdated loadedAt={data.loadedAt} />
         <div className="dashboard-body">
             <RequestVolumeChart
               volume={data.volume}
