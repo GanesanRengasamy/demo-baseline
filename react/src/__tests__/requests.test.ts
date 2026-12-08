@@ -33,4 +33,16 @@ describe('useRequestsData', () => {
     expect(result.current.rows.find((r) => r.id === card.id)!.status).toBe('Resolved');
     expect(result.current.columnCounts.Resolved).toBe(resolvedBefore + 1);
   });
+
+  it('marks all open requests as Resolved when markAllDone is called', () => {
+    const { result } = renderHook(() => useRequestsData());
+    const total = result.current.total;
+    expect(result.current.rows.some((r) => r.status !== 'Resolved')).toBe(true);
+    act(() => result.current.markAllDone());
+    expect(result.current.rows.every((r) => r.status === 'Resolved')).toBe(true);
+    expect(result.current.columnCounts.Resolved).toBe(total);
+    expect(result.current.columnCounts.New).toBe(0);
+    expect(result.current.columnCounts.Triaged).toBe(0);
+    expect(result.current.columnCounts.InProgress).toBe(0);
+  });
 });
