@@ -9,6 +9,8 @@ import AssetToolbar from '../components/assets/AssetToolbar';
 import AssetGrid from '../components/assets/AssetGrid';
 import AssetsToast from '../components/assets/AssetsToast';
 import AssetDetailModal from '../components/assets/AssetDetailModal';
+import { downloadAssetsCsv, sortAssets } from '../components/assets/exportAssetsCsv';
+import type { AssetSort } from '../components/assets/exportAssetsCsv';
 import { DEFAULT_FILTERS } from '../components/assets/useAssetsData';
 import type { AssetFilters } from '../components/assets/useAssetsData';
 import useAssetsData from '../components/assets/useAssetsData';
@@ -101,13 +103,26 @@ const Assets: FC = () => {
     });
   }, []);
 
+  // Sort is tied to the filter key: the grid remounts (and resets its sort)
+  // whenever filters or search change.
+  const [sortState, setSortState] = useState<{ key: string; sorts: AssetSort[] }>(
+    { key: '', sorts: [] },
+  );
+  const handleSortChange = useCallback(
+    (sorts: AssetSort[]) => setSortState({ key: filterKey, sorts }),
+    [filterKey],
+  );
+
   const handleExport = useCallback(() => {
+    const sorts = sortState.key === filterKey ? sortState.sorts : [];
+    const rows = sortAssets(filtered, sorts);
+    downloadAssetsCsv(rows);
     showToast({
       kind: 'success',
-      title: 'Export requested',
-      text: `${filteredCount} rows in current filter — placeholder export.`,
+      title: 'CSV exported',
+      text: `${rows.length} rows downloaded.`,
     });
-  }, [showToast, filteredCount]);
+  }, [showToast, filtered, sortState, filterKey]);
 
   /**
    * Open the asset detail modal for the given asset. Mirrors
@@ -264,6 +279,7 @@ const Assets: FC = () => {
             isEmpty={filteredCount === 0}
             filtersOpen={filtersOpen}
             onFiltersToggle={() => setFiltersOpen((open) => !open)}
+            onSortChange={handleSortChange}
             onRowClick={openAssetDetail}
             onRowDoubleClick={openAssetDetail}
           />
