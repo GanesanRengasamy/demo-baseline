@@ -1,4 +1,4 @@
-﻿{
+{
     "assets":  [
                    {
                        "id":  "A-00001",
@@ -33,7 +33,7 @@
                        "title":  "ThinkPad T14 Gen 3",
                        "sub":  "A-00003 · SN SN-8XIOOPHYJR",
                        "type":  "Laptop",
-                       "status":  "InUse",
+                       "status":  "Retired",
                        "owner":  {
                                      "name":  "Maya Tan",
                                      "initials":  "MT"
@@ -103,7 +103,7 @@
                        "title":  "Razer Blade 14",
                        "sub":  "A-00008 · SN SN-A1RJ4NA9M3",
                        "type":  "Laptop",
-                       "status":  "InUse",
+                       "status":  "Retired",
                        "owner":  {
                                      "name":  "Ethan Weber",
                                      "initials":  "EW"
@@ -2945,7 +2945,8 @@
                           "status":  [
                                          "InUse",
                                          "Available",
-                                         "InRepair"
+                                         "InRepair",
+                                         "Retired"
                                      ],
                           "type":  [
                                        "Laptop",
