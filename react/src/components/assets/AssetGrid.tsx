@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
 import type { FC } from 'react';
 import {
   ChipDirective,
@@ -107,6 +107,11 @@ const STATUS_CHIP: Record<
    `id` to render the correct icon, status chip, or owner pill.
    ========================================================================== */
 
+export interface AssetGridHandle {
+  /** Filtered rows (all pages) in the grid's active sort order. */
+  getSortedRows: () => Asset[];
+}
+
 export interface AssetGridProps {
   rows: Asset[];
   pageSize: number;
@@ -189,7 +194,7 @@ const TOOLBAR_ITEMS: ToolbarItems[] = [
  * provides paging, sorting, column-level filter UI, and a built-in
  * pager that's keyboard-accessible out of the box.
  */
-const AssetGrid: FC<AssetGridProps> = ({
+const AssetGrid = forwardRef<AssetGridHandle, AssetGridProps>(({
   rows,
   pageSize,
   filterKey,
@@ -198,8 +203,30 @@ const AssetGrid: FC<AssetGridProps> = ({
   onFiltersToggle,
   onRowClick,
   onRowDoubleClick,
-}) => {
+}, ref) => {
   const gridRef = useRef<GridComponent | null>(null);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      getSortedRows: () => {
+        const sorted = [...rows];
+        const columns = gridRef.current?.sortSettings?.columns ?? [];
+        for (let i = columns.length - 1; i >= 0; i--) {
+          const { field, direction } = columns[i];
+          if (!field) continue;
+          const sign = direction === 'Descending' ? -1 : 1;
+          sorted.sort((a, b) => {
+            const x = a[field as keyof Asset] as string;
+            const y = b[field as keyof Asset] as string;
+            return x < y ? -sign : x > y ? sign : 0;
+          });
+        }
+        return sorted;
+      },
+    }),
+    [rows],
+  );
 
   /**
    * Resolve the full row from Syncfusion's template `props`.
@@ -465,6 +492,8 @@ const AssetGrid: FC<AssetGridProps> = ({
       </GridComponent>
     </div>
   );
-};
+});
+
+AssetGrid.displayName = 'AssetGrid';
 
 export default AssetGrid;

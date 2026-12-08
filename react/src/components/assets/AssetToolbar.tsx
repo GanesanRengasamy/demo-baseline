@@ -94,7 +94,7 @@ const AssetToolbar: FC<AssetToolbarProps> = ({
           aria-hidden="true"
           style={{ marginRight: 6, verticalAlign: '-2px' }}
         />
-        {/* Export */}
+        Export CSV
       </ButtonComponent>
 
       <ButtonComponent

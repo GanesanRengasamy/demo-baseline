@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { FC } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -7,6 +7,8 @@ import PageHeader from '../components/PageHeader';
 import AssetFilterRail from '../components/assets/AssetFilterRail';
 import AssetToolbar from '../components/assets/AssetToolbar';
 import AssetGrid from '../components/assets/AssetGrid';
+import type { AssetGridHandle } from '../components/assets/AssetGrid';
+import { downloadAssetsCsv } from '../components/assets/exportAssetsCsv';
 import AssetsToast from '../components/assets/AssetsToast';
 import AssetDetailModal from '../components/assets/AssetDetailModal';
 import { DEFAULT_FILTERS } from '../components/assets/useAssetsData';
@@ -65,6 +67,8 @@ const Assets: FC = () => {
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
+  const gridHandle = useRef<AssetGridHandle>(null);
+
   const data = useAssetsData(filters, search);
   const { filtered, filteredCount, pageSize } = data;
 
@@ -102,12 +106,18 @@ const Assets: FC = () => {
   }, []);
 
   const handleExport = useCallback(() => {
-    showToast({
-      kind: 'success',
-      title: 'Export requested',
-      text: `${filteredCount} rows in current filter — placeholder export.`,
-    });
-  }, [showToast, filteredCount]);
+    const exportRows = gridHandle.current?.getSortedRows() ?? filtered;
+    try {
+      downloadAssetsCsv(exportRows);
+      showToast({
+        kind: 'success',
+        title: 'Export complete',
+        text: `${exportRows.length} rows exported to CSV.`,
+      });
+    } catch {
+      showToast({ kind: 'error', title: 'Export failed' });
+    }
+  }, [showToast, filtered]);
 
   /**
    * Open the asset detail modal for the given asset. Mirrors
@@ -258,6 +268,7 @@ const Assets: FC = () => {
             resultCount={filteredCount}
           />
           <AssetGrid
+            ref={gridHandle}
             rows={filtered}
             pageSize={pageSize}
             filterKey={filterKey}

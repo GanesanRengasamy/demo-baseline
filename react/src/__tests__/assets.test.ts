@@ -1,6 +1,8 @@
 import { renderHook } from '@testing-library/react';
 import { useAssetsData, DEFAULT_FILTERS } from '../components/assets/useAssetsData';
 import { LOCATION_ALL } from '../types/assets';
+import type { Asset } from '../types/assets';
+import { assetsToCsv } from '../components/assets/exportAssetsCsv';
 
 const ALL = { status: [], type: [], location: LOCATION_ALL, aging: false } as const;
 
@@ -36,5 +38,33 @@ describe('useAssetsData', () => {
     const lower = renderHook(() => useAssetsData({ ...ALL, status: [], type: [] }, 'macbook')).result.current;
     expect(upper.filteredCount).toBeGreaterThan(0);
     expect(lower.filteredCount).toBe(upper.filteredCount);
+  });
+});
+
+describe('assetsToCsv', () => {
+  const base = {
+    id: 'a1',
+    title: 'Laptop, "Pro"',
+    type: 'Laptop',
+    status: 'InUse',
+    owner: { name: 'Zoë Smith', initials: 'ZS' },
+    location: 'HQ',
+    purchased: '2023-07-21',
+  } as unknown as Asset;
+
+  it('returns only the header row for empty input', () => {
+    expect(assetsToCsv([])).toBe('Asset,Type,Status,Owner,Location,Purchased');
+  });
+
+  it('maps status label, owner name and escapes commas and quotes', () => {
+    const lines = assetsToCsv([base]).split('\r\n');
+    expect(lines[1]).toBe('"Laptop, ""Pro""",Laptop,Allocated,Zoë Smith,HQ,2023-07-21');
+  });
+
+  it('escapes newlines and keeps row order', () => {
+    const second = { ...base, title: 'A\nB', status: 'InRepair' } as Asset;
+    const csv = assetsToCsv([second, base]);
+    expect(csv).toContain('"A\nB",Laptop,In repair');
+    expect(csv.indexOf('A\nB')).toBeLessThan(csv.indexOf('Pro'));
   });
 });
