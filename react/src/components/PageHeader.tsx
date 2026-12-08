@@ -12,6 +12,8 @@ export interface PageHeaderProps {
    * title + one-line context strip.
    */
   description?: string;
+  /** Optional small line rendered under the title and description. */
+  meta?: ReactNode;
   /** Optional right-aligned action area. */
   actions?: ReactNode;
 }
@@ -24,7 +26,7 @@ export interface PageHeaderProps {
  * leading nav toggle) so the trail sits next to the chrome
  * that controls navigation.
  */
-const PageHeader: FC<PageHeaderProps> = ({ title, description, actions }) => {
+const PageHeader: FC<PageHeaderProps> = ({ title, description, meta, actions }) => {
   return (
     <header className="page-header">
       <div className="page-header__meta">
@@ -32,8 +34,9 @@ const PageHeader: FC<PageHeaderProps> = ({ title, description, actions }) => {
         {description ? (
           <p className="page-header__description">{description}</p>
         ) : null}
+        {meta ? <div className="page-header__line">{meta}</div> : null}
       </div>
-      {/* {actions ? <div className="page-header__actions">{actions}</div> : null} */}
+      {actions ? <div className="page-header__actions">{actions}</div> : null}
     </header>
   );
 };

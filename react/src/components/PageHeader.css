@@ -48,6 +48,12 @@
   -webkit-box-orient: vertical;
 }
 
+.page-header__line {
+  font-size: var(--sf-text-xs);
+  color: var(--color-sf-fg-secondary);
+  line-height: var(--sf-leading-snug);
+}
+
 .page-header__actions {
   display: flex;
   align-items: center;
