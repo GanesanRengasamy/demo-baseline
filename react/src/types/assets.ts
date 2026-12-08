@@ -2,7 +2,7 @@
 // `src/data/assets.json` fixture so the JSON import and the React
 // tree agree on the same vocabulary (per the build-assets-page spec).
 
-export type AssetStatus = 'InUse' | 'Available' | 'InRepair';
+export type AssetStatus = 'InUse' | 'Available' | 'InRepair' | 'Retired';
 
 export type AssetType = 'Laptop' | 'Monitor' | 'Phone' | 'Peripheral';
 
@@ -219,6 +219,7 @@ export const ACTIVE_STEP_BY_STATUS: Record<AssetStatus, number> = {
   InUse: 2,
   Available: 1,
   InRepair: 3,
+  Retired: 4,
 };
 
 /**
