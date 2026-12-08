@@ -12,6 +12,15 @@
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>IT Asset Service Request</title>
+    <!-- Apply the saved theme before first paint; keep the key in sync with src/hooks/useTheme.tsx. -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('it-portal-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
