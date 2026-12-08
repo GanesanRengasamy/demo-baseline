@@ -5,6 +5,7 @@ import {
   FileSignature,
   Hourglass,
   Inbox,
+  ShieldAlert,
 } from 'lucide-react';
 import type { Kpi, KpiIconName, KpiId } from '../../types/dashboard';
 import './KpiCard.css';
@@ -18,6 +19,7 @@ const ICON_MAP: Record<KpiIconName, LucideIcon> = {
   'alarm-clock': AlarmClock,
   hourglass: Hourglass,
   'file-signature': FileSignature,
+  'shield-alert': ShieldAlert,
 };
 
 function getIconComponent(name: KpiIconName): LucideIcon {
@@ -47,7 +49,19 @@ const KpiCard: FC<KpiCardProps> = ({ kpi, onActivate }) => {
   return (
     <div
       className="e-card kpi-card"
-      role="listitem"
+      role={onActivate ? 'button' : 'listitem'}
+      tabIndex={onActivate ? 0 : undefined}
+      onClick={onActivate ? () => onActivate(kpi.id) : undefined}
+      onKeyDown={
+        onActivate
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onActivate(kpi.id);
+              }
+            }
+          : undefined
+      }
       data-kpi={kpi.id}
       title={kpi.title}
       aria-label={`${kpi.label}: ${kpi.value}. ${kpi.note ?? ''}`.trim()}
