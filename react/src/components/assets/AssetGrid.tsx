@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
 import type { FC } from 'react';
 import {
   ChipDirective,
@@ -148,6 +148,11 @@ export interface AssetGridProps {
   onRowDoubleClick?: (asset: Asset) => void;
 }
 
+export interface AssetGridHandle {
+  /** All rows after the grid's filters and sorting, across every page. */
+  getExportRows: () => Asset[];
+}
+
 const PAGE_SETTINGS: PageSettingsModel = {
   pageSize: 6,
   pageSizes: false,
@@ -191,7 +196,7 @@ const TOOLBAR_ITEMS: ToolbarItems[] = [
  * provides paging, sorting, column-level filter UI, and a built-in
  * pager that's keyboard-accessible out of the box.
  */
-const AssetGrid: FC<AssetGridProps> = ({
+const AssetGrid = forwardRef<AssetGridHandle, AssetGridProps>(({
   rows,
   pageSize,
   filterKey,
@@ -200,8 +205,21 @@ const AssetGrid: FC<AssetGridProps> = ({
   onFiltersToggle,
   onRowClick,
   onRowDoubleClick,
-}) => {
+}, ref) => {
   const gridRef = useRef<GridComponent | null>(null);
+
+  useImperativeHandle(ref, () => ({
+    getExportRows: () => {
+      const grid = gridRef.current;
+      if (isEmpty) return [];
+      if (!grid) return rows;
+      // Run the grid's own query (filter + sort, no paging) so every
+      // page is exported, not just the visible one.
+      const dataModule = grid.getDataModule();
+      const query = dataModule.generateQuery(true);
+      return dataModule.dataManager.executeLocal(query) as Asset[];
+    },
+  }), [isEmpty, rows]);
 
   /**
    * Resolve the full row from Syncfusion's template `props`.
@@ -467,6 +485,8 @@ const AssetGrid: FC<AssetGridProps> = ({
       </GridComponent>
     </div>
   );
-};
+});
+
+AssetGrid.displayName = 'AssetGrid';
 
 export default AssetGrid;

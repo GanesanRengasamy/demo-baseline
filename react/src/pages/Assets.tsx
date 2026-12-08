@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FC } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -7,6 +7,8 @@ import PageHeader from '../components/PageHeader';
 import AssetFilterRail from '../components/assets/AssetFilterRail';
 import AssetToolbar from '../components/assets/AssetToolbar';
 import AssetGrid from '../components/assets/AssetGrid';
+import type { AssetGridHandle } from '../components/assets/AssetGrid';
+import { assetsToCsv, downloadCsv } from '../components/assets/exportCsv';
 import AssetsToast from '../components/assets/AssetsToast';
 import AssetDetailModal from '../components/assets/AssetDetailModal';
 import { DEFAULT_FILTERS } from '../components/assets/useAssetsData';
@@ -79,6 +81,7 @@ const Assets: FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.warrantyExpiring]);
 
+  const gridRef = useRef<AssetGridHandle>(null);
   const data = useAssetsData(filters, search);
   const { filtered, filteredCount, pageSize } = data;
 
@@ -117,12 +120,15 @@ const Assets: FC = () => {
   }, []);
 
   const handleExport = useCallback(() => {
+    const exportRows = gridRef.current?.getExportRows() ?? filtered;
+    const filename = `assets-${new Date().toISOString().slice(0, 10)}.csv`;
+    downloadCsv(assetsToCsv(exportRows), filename);
     showToast({
       kind: 'success',
-      title: 'Export requested',
-      text: `${filteredCount} rows in current filter — placeholder export.`,
+      title: 'Exported CSV',
+      text: `Exported ${exportRows.length} rows to ${filename}.`,
     });
-  }, [showToast, filteredCount]);
+  }, [showToast, filtered]);
 
   /**
    * Open the asset detail modal for the given asset. Mirrors
@@ -273,6 +279,7 @@ const Assets: FC = () => {
             resultCount={filteredCount}
           />
           <AssetGrid
+            ref={gridRef}
             rows={filtered}
             pageSize={pageSize}
             filterKey={filterKey}
