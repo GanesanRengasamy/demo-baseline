@@ -96,6 +96,7 @@ const STATUS_CHIP: Record<
   InUse: { label: 'Allocated', cssClass: 'e-info' },
   Available: { label: 'Available', cssClass: 'e-success' },
   InRepair: { label: 'In repair', cssClass: 'e-danger' },
+  Retired: { label: 'Retired', cssClass: 'e-primary' },
 };
 
 /* ============================================================================
