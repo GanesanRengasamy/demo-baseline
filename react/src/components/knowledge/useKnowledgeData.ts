@@ -89,11 +89,11 @@ function applyFilters(
   category: KbCategoryId,
   search: string,
 ): KbArticle[] {
-  const needle = search.trim();
+  const needle = search.trim().toLowerCase();
   return rows.filter((row) => {
     if (category !== 'all' && row.category !== category) return false;
     if (needle) {
-      const haystack = `${row.title} ${row.summary}`;
+      const haystack = `${row.title} ${row.summary}`.toLowerCase();
       if (!haystack.includes(needle)) return false;
     }
     return true;
