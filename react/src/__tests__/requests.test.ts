@@ -1,6 +1,18 @@
-import { act, renderHook } from '@testing-library/react';
+import { createElement } from 'react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { vi } from 'vitest';
+import Requests from '../pages/Requests';
 import { useRequestsData } from '../components/requests/useRequestsData';
 import { DEFAULT_NEW_REQUEST } from '../types/requests';
+
+vi.mock('../components/requests/NewRequestDialog', () => ({
+  default: () => null,
+}));
+
+vi.mock('../components/requests/KanbanBoard', () => ({
+  default: ({ rows }: { rows: unknown[] }) =>
+    createElement('div', { 'data-testid': 'kanban-board', 'data-count': rows.length }),
+}));
 
 describe('useRequestsData', () => {
   it('shows only at-risk cards for the SLA at risk chip', () => {
@@ -32,5 +44,25 @@ describe('useRequestsData', () => {
     act(() => result.current.moveRequest(card.id, 'Resolved'));
     expect(result.current.rows.find((r) => r.id === card.id)!.status).toBe('Resolved');
     expect(result.current.columnCounts.Resolved).toBe(resolvedBefore + 1);
+  });
+});
+
+describe('Requests page empty state', () => {
+  it('shows an empty state message and Clear filters button when no requests match, and resets on click', () => {
+    render(createElement(Requests));
+
+    const searchInput = screen.getByRole('searchbox');
+    fireEvent.change(searchInput, { target: { value: 'zzzz-no-such-request-xyz' } });
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'No requests match the current filters.',
+    );
+
+    const clearButton = screen.getByRole('button', { name: 'Clear filters' });
+    fireEvent.click(clearButton);
+
+    expect(searchInput).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('kanban-board')).toBeInTheDocument();
   });
 });
