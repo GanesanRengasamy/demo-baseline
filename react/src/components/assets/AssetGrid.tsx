@@ -37,6 +37,7 @@ import type {
   AssetStatus,
   AssetIconName,
 } from '../../types/assets';
+import type { AssetSort } from './exportAssetsCsv';
 import './assets.css';
 
 /**
@@ -144,6 +145,8 @@ export interface AssetGridProps {
    * same handler as `onRowClick` when omitted.
    */
   onRowDoubleClick?: (asset: Asset) => void;
+  /** Fired after the user changes the grid's sort columns. */
+  onSortChange?: (sorts: AssetSort[]) => void;
 }
 
 const PAGE_SETTINGS: PageSettingsModel = {
@@ -198,8 +201,23 @@ const AssetGrid: FC<AssetGridProps> = ({
   onFiltersToggle,
   onRowClick,
   onRowDoubleClick,
+  onSortChange,
 }) => {
   const gridRef = useRef<GridComponent | null>(null);
+
+  const handleActionComplete = useCallback(
+    (args: { requestType?: string }) => {
+      if (args?.requestType !== 'sorting' || !onSortChange) return;
+      const columns = gridRef.current?.sortSettings.columns ?? [];
+      onSortChange(
+        columns.map((c) => ({
+          field: c.field ?? '',
+          direction: c.direction === 'Descending' ? 'Descending' : 'Ascending',
+        })),
+      );
+    },
+    [onSortChange],
+  );
 
   /**
    * Resolve the full row from Syncfusion's template `props`.
@@ -410,6 +428,7 @@ const AssetGrid: FC<AssetGridProps> = ({
         dataSource={rows}
         allowPaging
         allowSorting
+        actionComplete={handleActionComplete}
         // toolbar={TOOLBAR_ITEMS}
         // toolbarClick={handleToolbarClick}
         // pageSettings={{ pageSize: 10 }}

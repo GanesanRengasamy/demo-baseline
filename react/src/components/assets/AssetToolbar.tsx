@@ -86,7 +86,7 @@ const AssetToolbar: FC<AssetToolbarProps> = ({
       <ButtonComponent
         cssClass="btn btn--secondary btn--sm"
         onClick={onExport}
-        aria-label="Export current asset filter"
+        aria-label="Export CSV of current asset filter"
       >
         <Download
           size={14}
@@ -94,7 +94,7 @@ const AssetToolbar: FC<AssetToolbarProps> = ({
           aria-hidden="true"
           style={{ marginRight: 6, verticalAlign: '-2px' }}
         />
-        {/* Export */}
+        Export CSV
       </ButtonComponent>
 
       <ButtonComponent

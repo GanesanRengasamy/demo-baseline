@@ -146,7 +146,7 @@ function formatSize(bytes: number): string {
  * Format an ISO `YYYY-MM-DD` date. Defensive: returns the input
  * unchanged when it doesn't parse.
  */
-function formatDate(iso: string): string {
+export function formatDate(iso: string): string {
   if (!iso) return '';
   // Truncate any time component so we always render `YYYY-MM-DD`.
   return iso.length >= 10 ? iso.slice(0, 10) : iso;
