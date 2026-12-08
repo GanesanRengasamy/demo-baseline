@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FC } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -7,6 +7,8 @@ import PageHeader from '../components/PageHeader';
 import AssetFilterRail from '../components/assets/AssetFilterRail';
 import AssetToolbar from '../components/assets/AssetToolbar';
 import AssetGrid from '../components/assets/AssetGrid';
+import type { AssetSort } from '../components/assets/AssetGrid';
+import { assetsToCsv, downloadCsv } from '../components/assets/csvExport';
 import AssetsToast from '../components/assets/AssetsToast';
 import AssetDetailModal from '../components/assets/AssetDetailModal';
 import { DEFAULT_FILTERS } from '../components/assets/useAssetsData';
@@ -116,13 +118,33 @@ const Assets: FC = () => {
     });
   }, []);
 
+  // Grid sort; the grid remounts (and resets its sort) when filterKey changes.
+  const sortRef = useRef<AssetSort[]>([]);
+  useEffect(() => {
+    sortRef.current = [];
+  }, [filterKey]);
+
   const handleExport = useCallback(() => {
+    const sorted = [...filtered];
+    const sort = sortRef.current;
+    if (sort.length > 0) {
+      sorted.sort((a, b) => {
+        for (const { field, direction } of sort) {
+          const av = String((a as unknown as Record<string, unknown>)[field] ?? '');
+          const bv = String((b as unknown as Record<string, unknown>)[field] ?? '');
+          const cmp = av.localeCompare(bv);
+          if (cmp !== 0) return direction === 'Descending' ? -cmp : cmp;
+        }
+        return 0;
+      });
+    }
+    downloadCsv(assetsToCsv(sorted), 'assets.csv');
     showToast({
       kind: 'success',
-      title: 'Export requested',
-      text: `${filteredCount} rows in current filter — placeholder export.`,
+      title: 'Export complete',
+      text: `${sorted.length} rows exported to assets.csv.`,
     });
-  }, [showToast, filteredCount]);
+  }, [showToast, filtered]);
 
   /**
    * Open the asset detail modal for the given asset. Mirrors
@@ -281,6 +303,9 @@ const Assets: FC = () => {
             onFiltersToggle={() => setFiltersOpen((open) => !open)}
             onRowClick={openAssetDetail}
             onRowDoubleClick={openAssetDetail}
+            onSortChange={(s) => {
+              sortRef.current = s;
+            }}
           />
         </div>
       </div>

@@ -146,6 +146,13 @@ export interface AssetGridProps {
    * same handler as `onRowClick` when omitted.
    */
   onRowDoubleClick?: (asset: Asset) => void;
+  /** Fired when the grid's sort changes, with the active sort columns. */
+  onSortChange?: (sort: AssetSort[]) => void;
+}
+
+export interface AssetSort {
+  field: string;
+  direction: 'Ascending' | 'Descending';
 }
 
 const PAGE_SETTINGS: PageSettingsModel = {
@@ -200,6 +207,7 @@ const AssetGrid: FC<AssetGridProps> = ({
   onFiltersToggle,
   onRowClick,
   onRowDoubleClick,
+  onSortChange,
 }) => {
   const gridRef = useRef<GridComponent | null>(null);
 
@@ -385,6 +393,15 @@ const AssetGrid: FC<AssetGridProps> = ({
     [resolveAsset, onRowClick, onRowDoubleClick],
   );
 
+  const handleActionComplete = useCallback(
+    (args: { requestType?: string }) => {
+      if (args?.requestType !== 'sorting' || !onSortChange) return;
+      const cols = (gridRef.current?.sortSettings?.columns ?? []) as AssetSort[];
+      onSortChange(cols.map(({ field, direction }) => ({ field, direction })));
+    },
+    [onSortChange],
+  );
+
   if (isEmpty) {
     return (
       <div
@@ -412,6 +429,7 @@ const AssetGrid: FC<AssetGridProps> = ({
         dataSource={rows}
         allowPaging
         allowSorting
+        actionComplete={handleActionComplete}
         // toolbar={TOOLBAR_ITEMS}
         // toolbarClick={handleToolbarClick}
         // pageSettings={{ pageSize: 10 }}
