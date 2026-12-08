@@ -45,6 +45,25 @@
   border: 0;
 }
 
+.requests-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-3);
+  padding: var(--sf-space-8) var(--sf-space-4);
+  border: 1px dashed var(--color-sf-border-primary);
+  border-radius: var(--sf-radius-md);
+  background: var(--color-sf-bg-secondary);
+  color: var(--color-sf-fg-secondary);
+  text-align: center;
+}
+
+.requests-empty__message {
+  margin: 0;
+  color: var(--color-sf-fg-primary);
+}
+
 /* ----------------------------------------------------------------------------
    Toolbar (requests-specific override on the shared .toolbar block).
    ---------------------------------------------------------------------------- */

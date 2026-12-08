@@ -85,6 +85,10 @@ const Requests: FC = () => {
 
   const openDialog = useCallback(() => setDialogOpen(true), []);
   const closeDialog = useCallback(() => setDialogOpen(false), []);
+  const handleClearFilters = useCallback(() => {
+    setSearch('');
+    setPriority('all');
+  }, [setSearch, setPriority]);
 
   /**
    * Move handler — called by the kanban's `dragStop`. Updates the
@@ -149,13 +153,27 @@ const Requests: FC = () => {
           resultCount={filteredTotal}
           totalCount={total}
         />
-        <KanbanBoard
-          rows={filtered}
-          columnOptions={columnOptions}
-          columnCounts={columnCounts}
-          rowSignature={rowSignature}
-          onMove={handleMove}
-        />
+        {filteredTotal === 0 ? (
+          <div className="requests-empty" role="status">
+            <p className="requests-empty__message">
+              No requests match the current filters.
+            </p>
+            <ButtonComponent
+              cssClass="btn btn--secondary"
+              onClick={handleClearFilters}
+            >
+              Clear filters
+            </ButtonComponent>
+          </div>
+        ) : (
+          <KanbanBoard
+            rows={filtered}
+            columnOptions={columnOptions}
+            columnCounts={columnCounts}
+            rowSignature={rowSignature}
+            onMove={handleMove}
+          />
+        )}
         {/* aria-live region — receives drag-and-drop move summaries
             so screen readers announce the move. */}
         <span className="requests-live" aria-live="polite">
