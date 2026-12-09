@@ -25,6 +25,16 @@ describe('useAssetsData', () => {
     expect(result.current.filteredCount).toBe(result.current.counts.status.InRepair);
   });
 
+  it('counts and filters Retired assets, excluded by default', () => {
+    const all = renderHook(() => useAssetsData({ ...ALL, status: [], type: [] })).result.current;
+    expect(all.counts.status.Retired).toBeGreaterThan(0);
+    const retired = renderHook(() => useAssetsData({ ...ALL, status: ['Retired'], type: [] })).result.current;
+    expect(retired.filteredCount).toBe(all.counts.status.Retired);
+    expect(retired.filtered.every((r) => r.status === 'Retired')).toBe(true);
+    const def = renderHook(() => useAssetsData(DEFAULT_FILTERS)).result.current;
+    expect(def.filtered.some((r) => r.status === 'Retired')).toBe(false);
+  });
+
   it('filters by location', () => {
     const { result } = renderHook(() => useAssetsData({ ...ALL, status: [], type: [], location: 'Remote' }));
     expect(result.current.filteredCount).toBeGreaterThan(0);

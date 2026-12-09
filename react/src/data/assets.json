@@ -1,4 +1,4 @@
-﻿{
+{
     "assets":  [
                    {
                        "id":  "A-00001",
@@ -1013,7 +1013,7 @@
                        "title":  "ThinkPad T14 Gen 3",
                        "sub":  "A-00073 · SN SN-DIKQB0JIB5",
                        "type":  "Laptop",
-                       "status":  "InRepair",
+                       "status":  "Retired",
                        "owner":  {
                                      "name":  "Unassigned",
                                      "initials":  ""
@@ -2945,7 +2945,8 @@
                           "status":  [
                                          "InUse",
                                          "Available",
-                                         "InRepair"
+                                         "InRepair",
+                                         "Retired"
                                      ],
                           "type":  [
                                        "Laptop",
