@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import type { FC } from 'react';
+import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import KpiStrip from '../components/dashboard/KpiStrip';
 import RequestVolumeChart from '../components/dashboard/RequestVolumeChart';
@@ -66,17 +67,22 @@ const Dashboard: FC = () => {
     setToast({ id: nextToastId(), kind, ...body });
   }, []);
 
+  const navigate = useNavigate();
   const dismissToast = useCallback(() => setToast(null), []);
 
   const handleKpiActivate = useCallback(
     (kpiId: KpiId) => {
+      if (kpiId === 'warranty') {
+        navigate('/assets?warrantyExpiring=1');
+        return;
+      }
       showToast({
         kind: 'info',
         title: `Drill into ${kpiId}`,
         text: 'Navigation hint: ?drill=' + kpiId,
       });
     },
-    [showToast],
+    [showToast, navigate],
   );
 
   const handleRefresh = useCallback(() => {

@@ -60,7 +60,10 @@ function parseTabParam(value: string | null): AssetDetailTabId {
 const Assets: FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [filters, setFilters] = useState<AssetFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<AssetFilters>(() => ({
+    ...DEFAULT_FILTERS,
+    warrantyExpiring: searchParams.get('warrantyExpiring') === '1',
+  }));
   const [search, setSearch] = useState<string>('');
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -98,6 +101,7 @@ const Assets: FC = () => {
         type: [],
         location: LOCATION_ALL,
         aging: false,
+        warrantyExpiring: false,
     });
   }, []);
 
