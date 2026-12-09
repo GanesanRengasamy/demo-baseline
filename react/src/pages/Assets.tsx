@@ -110,7 +110,14 @@ const Assets: FC = () => {
 
   const doIt = () => {
     const d = sel;
-    console.log('bulk status', d, st);
+    if (d.length === 0) {
+      showToast({
+        kind: 'warning',
+        title: 'No assets selected',
+        text: 'Select one or more assets to update their status.',
+      });
+      return;
+    }
     const y = { ...x };
     d.forEach((a) => {
       y[a.id] = st;
@@ -287,7 +294,11 @@ const Assets: FC = () => {
               <option value="InRepair">In repair</option>
               <option value="Retired">Retired</option>
             </select>
-            <ButtonComponent cssClass="btn btn--sm" onClick={doIt}>
+            <ButtonComponent
+              cssClass="btn btn--sm"
+              disabled={sel.length === 0}
+              onClick={doIt}
+            >
               Apply to selected
             </ButtonComponent>
           </div>
