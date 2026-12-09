@@ -6,38 +6,49 @@ import PageHeader from '../components/PageHeader';
 import assetsFixture from '../data/assets.json';
 import type { Asset } from '../types/assets';
 
+type FieldErrors = { assetId?: string; from?: string; to?: string };
+
+const errorStyle = { margin: '4px 0 0', color: '#c62828' } as const;
+
 const QuickHandover: FC = () => {
   const [assetId, setAssetId] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [note, setNote] = useState('');
   const [savedMessage, setSavedMessage] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [saveError, setSaveError] = useState('');
 
-  const handleSave = () => {
+  const saveHandover = (shouldPrint: boolean) => {
     const id = assetId.trim();
-    if (!id || !from.trim() || !to.trim()) {
-      return;
+    const fromName = from.trim();
+    const toName = to.trim();
+    const nextErrors: FieldErrors = {};
+    if (!id) nextErrors.assetId = 'Asset ID is required.';
+    if (!fromName) nextErrors.from = 'From is required.';
+    if (!toName) nextErrors.to = 'To is required.';
+    if (fromName && toName && fromName.toLowerCase() === toName.toLowerCase()) {
+      nextErrors.to = 'From and To cannot be the same person.';
     }
     const assets = (assetsFixture as { assets: Asset[] }).assets;
-    const asset = assets.find((item) => item.id === id);
-    if (!asset) {
-      return;
-    }
-    setSavedMessage(`Handover of ${asset.title} from ${from.trim()} to ${to.trim()} saved.`);
-  };
+    const asset = id ? assets.find((item) => item.id === id) : undefined;
+    if (id && !asset) nextErrors.assetId = `Asset ID "${id}" was not found.`;
 
-  const handleSaveAndPrint = () => {
-    const id = assetId.trim();
-    if (!id || !from.trim() || !to.trim()) {
+    setSaveError('');
+    setErrors(nextErrors);
+    if (!asset || Object.keys(nextErrors).length > 0) {
+      setSavedMessage('');
       return;
     }
-    const assets = (assetsFixture as { assets: Asset[] }).assets;
-    const asset = assets.find((item) => item.id === id);
-    if (!asset) {
-      return;
+    try {
+      setSavedMessage(`Handover of ${asset.title} from ${fromName} to ${toName} saved.`);
+      if (shouldPrint) {
+        window.print();
+      }
+    } catch {
+      setSavedMessage('');
+      setSaveError('The handover could not be saved. Please try again.');
     }
-    setSavedMessage(`Handover of ${asset.title} from ${from.trim()} to ${to.trim()} saved.`);
-    window.print();
   };
 
   return (
@@ -55,6 +66,11 @@ const QuickHandover: FC = () => {
               input={(e) => setAssetId(e.value ?? '')}
               placeholder="e.g. A-00125"
             />
+            {errors.assetId ? (
+              <p role="alert" style={errorStyle}>
+                {errors.assetId}
+              </p>
+            ) : null}
           </div>
           <div>
             <label htmlFor="quick-from" style={{ display: 'block', marginBottom: '6px' }}>
@@ -65,6 +81,11 @@ const QuickHandover: FC = () => {
               value={from}
               input={(e) => setFrom(e.value ?? '')}
             />
+            {errors.from ? (
+              <p role="alert" style={errorStyle}>
+                {errors.from}
+              </p>
+            ) : null}
           </div>
           <div>
             <label htmlFor="quick-to" style={{ display: 'block', marginBottom: '6px' }}>
@@ -75,6 +96,11 @@ const QuickHandover: FC = () => {
               value={to}
               input={(e) => setTo(e.value ?? '')}
             />
+            {errors.to ? (
+              <p role="alert" style={errorStyle}>
+                {errors.to}
+              </p>
+            ) : null}
           </div>
           <div>
             <label htmlFor="quick-note" style={{ display: 'block', marginBottom: '6px' }}>
@@ -87,13 +113,18 @@ const QuickHandover: FC = () => {
             />
           </div>
           <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
-            <ButtonComponent isPrimary onClick={handleSave}>
+            <ButtonComponent isPrimary onClick={() => saveHandover(false)}>
               Save
             </ButtonComponent>
-            <ButtonComponent onClick={handleSaveAndPrint}>
+            <ButtonComponent onClick={() => saveHandover(true)}>
               Save and print
             </ButtonComponent>
           </div>
+          {saveError ? (
+            <p role="alert" style={errorStyle}>
+              {saveError}
+            </p>
+          ) : null}
           {savedMessage ? <p style={{ margin: '6px 0 0' }}>{savedMessage}</p> : null}
         </div>
       </div>
