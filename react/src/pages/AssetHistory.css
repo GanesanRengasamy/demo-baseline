@@ -1,0 +1,12 @@
+.ah-page { padding: 0 24px 24px; }
+.ah-page__bar { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+.ah-page__export {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--primary, #1d4ed8);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.ah-page__export:disabled { opacity: 0.5; cursor: not-allowed; }

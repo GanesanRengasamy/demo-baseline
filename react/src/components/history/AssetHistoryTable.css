@@ -1,0 +1,44 @@
+.ah-table {
+  overflow: auto;
+  border: 1px solid var(--border, #d0d5dd);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  font-size: 13px;
+  position: relative;
+}
+.ah-table__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface, #fff);
+  border-bottom: 1px solid var(--border, #d0d5dd);
+}
+.ah-table__row { display: flex; }
+.ah-table__row--body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--border, #eee);
+}
+.ah-table__body { position: relative; }
+.ah-table__cell {
+  box-sizing: border-box;
+  flex: none;
+  padding: 0 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ah-table__hcell { padding: 6px 10px; }
+.ah-table__sort {
+  all: unset;
+  cursor: pointer;
+  font-weight: 600;
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.ah-table__sort:focus-visible { outline: 2px solid currentColor; }
+.ah-table__filter { box-sizing: border-box; width: 100%; padding: 3px 6px; font: inherit; }
+.ah-table__empty { padding: 24px; text-align: center; margin: 0; }

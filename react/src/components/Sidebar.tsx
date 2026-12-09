@@ -12,6 +12,7 @@ import { SidebarComponent } from '@syncfusion/ej2-react-navigations';
 import {
   BookOpen,
   Handshake,
+  History,
   LayoutDashboard,
   Laptop,
   PanelLeftClose,
@@ -34,6 +35,7 @@ const PRIMARY_ITEMS: PrimaryNavItem[] = [
   { to: 'assets', label: 'Assets', icon: Laptop },
   { to: 'requests', label: 'Requests', icon: Ticket, badge: '18' },
   { to: 'handover', label: 'Handover', icon: Handshake },
+  { to: 'history', label: 'Asset history', icon: History },
   { to: 'knowledge', label: 'Knowledge', icon: BookOpen },
 ];
 
