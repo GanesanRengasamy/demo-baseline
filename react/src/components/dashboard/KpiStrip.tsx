@@ -17,7 +17,11 @@ const KpiStrip: FC<KpiStripProps> = ({ kpis, onActivate }) => {
   return (
     <div className="kpi-strip" role="list" aria-label="Key performance indicators">
       {kpis.map((kpi) => (
-        <KpiCard key={kpi.id} kpi={kpi} onActivate={onActivate} />
+        <KpiCard
+          key={kpi.id}
+          kpi={kpi}
+          onActivate={kpi.id === 'warranty_expiring' ? onActivate : undefined}
+        />
       ))}
     </div>
   );

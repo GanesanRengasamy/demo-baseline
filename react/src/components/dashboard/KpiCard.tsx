@@ -1,10 +1,11 @@
-import type { FC } from 'react';
+import type { FC, KeyboardEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   AlarmClock,
   FileSignature,
   Hourglass,
   Inbox,
+  ShieldAlert,
 } from 'lucide-react';
 import type { Kpi, KpiIconName, KpiId } from '../../types/dashboard';
 import './KpiCard.css';
@@ -18,6 +19,7 @@ const ICON_MAP: Record<KpiIconName, LucideIcon> = {
   'alarm-clock': AlarmClock,
   hourglass: Hourglass,
   'file-signature': FileSignature,
+  'shield-alert': ShieldAlert,
 };
 
 function getIconComponent(name: KpiIconName): LucideIcon {
@@ -43,14 +45,25 @@ export interface KpiCardProps {
  */
 const KpiCard: FC<KpiCardProps> = ({ kpi, onActivate }) => {
   const Icon = getIconComponent(kpi.icon);
+  const activatable = Boolean(onActivate);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>): void => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onActivate?.(kpi.id);
+    }
+  };
 
   return (
     <div
-      className="e-card kpi-card"
+      className={`e-card kpi-card${activatable ? ' kpi-card--action' : ''}`}
       role="listitem"
       data-kpi={kpi.id}
       title={kpi.title}
       aria-label={`${kpi.label}: ${kpi.value}. ${kpi.note ?? ''}`.trim()}
+      tabIndex={activatable ? 0 : undefined}
+      onClick={activatable ? () => onActivate?.(kpi.id) : undefined}
+      onKeyDown={activatable ? handleKeyDown : undefined}
     >
       <div className="e-card-header kpi-card__header">
         <div className="e-card-header-caption kpi-card__caption">
