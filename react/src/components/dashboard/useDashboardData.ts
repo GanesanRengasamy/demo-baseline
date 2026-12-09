@@ -1,12 +1,36 @@
 import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
 import requestsFixture from '../../data/requests.json';
-import type { DashboardFixture } from '../../types/dashboard';
+import type { Kpi, DashboardFixture } from '../../types/dashboard';
 import type { RequestsFixture } from '../../types/requests';
+import type { AssetsFixture } from '../../types/assets';
+import assetsFixture from '../../data/assets.json';
+import { WARRANTY_WINDOW_DAYS, isAssetWarrantyExpiring } from '../assets/warranty';
 
 /** Number of requests whose SLA chip is flagged at risk. */
 export function countSlaAtRisk(fixture: RequestsFixture): number {
   return fixture.requests.filter((r) => r.sla && r.sla.kind === 'risk').length;
+}
+
+/** Number of assets whose warranty ends within the next 30 days. */
+export function countWarrantyExpiring(
+  fixture: AssetsFixture,
+  now: Date,
+): number {
+  return fixture.assets.filter((a) => isAssetWarrantyExpiring(a.id, now)).length;
+}
+
+function warrantyExpiringKpi(value: number): Kpi {
+  return {
+    id: 'warranty_expiring',
+    label: 'Warranty expiring',
+    value,
+    delta: '',
+    note: `Next ${WARRANTY_WINDOW_DAYS} days`,
+    icon: 'shield-alert',
+    iconVariant: 'warning',
+    title: `Assets whose warranty ends within the next ${WARRANTY_WINDOW_DAYS} days`,
+  };
 }
 
 /**
@@ -83,9 +107,14 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
     // The SLA at risk tile is derived from the live request data
     // rather than the static fixture value.
     const slaAtRisk = countSlaAtRisk(requestsFixture as unknown as RequestsFixture);
-    const kpis = fixture.kpis.map((kpi) =>
-      kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
-    );
+    const kpis = [
+      ...fixture.kpis.map((kpi) =>
+        kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
+      ),
+      warrantyExpiringKpi(
+        countWarrantyExpiring(assetsFixture as unknown as AssetsFixture, new Date()),
+      ),
+    ];
 
     return {
       kpis,

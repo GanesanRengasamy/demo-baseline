@@ -95,6 +95,10 @@ const AssetFilterRail: FC<AssetFilterRailProps> = ({
     onChange({ ...filters, aging: e.target.checked });
   };
 
+  const handleWarrantyToggle = (e: ChangeEvent<HTMLInputElement>): void => {
+    onChange({ ...filters, warrantyExpiring: e.target.checked });
+  };
+
   const railClass = `card filter-rail${open ? ' is-open' : ''}`;
 
   return (
@@ -180,6 +184,17 @@ const AssetFilterRail: FC<AssetFilterRailProps> = ({
             />
             <span>Aging (≥ 4 yrs)</span>
             <span className="filter-option__count">{counts.aging}</span>
+          </label>
+          <label className="filter-option">
+            <input
+              type="checkbox"
+              name="warrantyExpiring"
+              checked={filters.warrantyExpiring}
+              onChange={handleWarrantyToggle}
+              aria-label={`Warranty expiring (${counts.warrantyExpiring})`}
+            />
+            <span>Warranty expiring</span>
+            <span className="filter-option__count">{counts.warrantyExpiring}</span>
           </label>
         </div>
       </div>

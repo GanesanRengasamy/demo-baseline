@@ -60,7 +60,10 @@ function parseTabParam(value: string | null): AssetDetailTabId {
 const Assets: FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [filters, setFilters] = useState<AssetFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<AssetFilters>(() => ({
+    ...DEFAULT_FILTERS,
+    warrantyExpiring: searchParams.get('filter') === 'warranty_expiring',
+  }));
   const [search, setSearch] = useState<string>('');
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -92,14 +95,29 @@ const Assets: FC = () => {
 
   const dismissToast = useCallback(() => setToast(null), []);
 
+  const handleFiltersChange = useCallback(
+    (next: AssetFilters) => {
+      setFilters(next);
+      if (next.warrantyExpiring === (searchParams.get('filter') === 'warranty_expiring')) {
+        return;
+      }
+      const params = new URLSearchParams(searchParams);
+      if (next.warrantyExpiring) params.set('filter', 'warranty_expiring');
+      else params.delete('filter');
+      setSearchParams(params, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
+
   const handleClear = useCallback(() => {
-    setFilters({
+    handleFiltersChange({
       status: [],
         type: [],
         location: LOCATION_ALL,
         aging: false,
+        warrantyExpiring: false,
     });
-  }, []);
+  }, [handleFiltersChange]);
 
   const handleExport = useCallback(() => {
     showToast({
@@ -241,7 +259,7 @@ const Assets: FC = () => {
           filters={filters}
           counts={data.counts}
           options={data.filterOptions}
-          onChange={setFilters}
+          onChange={handleFiltersChange}
           onClear={handleClear}
           open={filtersOpen}
           id={FILTERS_BODY_ID}

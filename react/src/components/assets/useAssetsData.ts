@@ -14,6 +14,7 @@ import {
   DEFAULT_TYPE_CHECKED,
   LOCATION_ALL,
 } from '../../types/assets';
+import { isAssetWarrantyExpiring } from './warranty';
 
 /**
  * Keys the hook validates against the JSON fixture. A missing key
@@ -48,6 +49,7 @@ export interface AssetFilters {
   type: AssetType[];
   location: LocationSelection;
   aging: boolean;
+  warrantyExpiring: boolean;
 }
 
 /** The unfiltered seed for "Clear" — mirrors the prototype's defaults. */
@@ -56,6 +58,7 @@ export const DEFAULT_FILTERS: AssetFilters = {
   type: [...DEFAULT_TYPE_CHECKED],
   location: LOCATION_ALL,
   aging: false,
+  warrantyExpiring: false,
 };
 
 export interface AssetCounts {
@@ -65,6 +68,8 @@ export interface AssetCounts {
   type: Record<AssetType, number>;
   /** Aging bucket count from the unfiltered fixture (≥ 4 years). */
   aging: number;
+  /** Warranty-expiring bucket count from the unfiltered fixture. */
+  warrantyExpiring: number;
 }
 
 export interface UseAssetsDataResult {
@@ -120,12 +125,14 @@ function buildCounts(rows: Asset[], options: AssetFilterOptions): AssetCounts {
   );
   const now = new Date();
   let aging = 0;
+  let warrantyExpiring = 0;
   for (const row of rows) {
     status[row.status] = (status[row.status] ?? 0) + 1;
     type[row.type] = (type[row.type] ?? 0) + 1;
     if (isAging(row.purchased, now)) aging++;
+    if (isAssetWarrantyExpiring(row.id, now)) warrantyExpiring++;
   }
-  return { status, type, aging };
+  return { status, type, aging, warrantyExpiring };
 }
 
 function applyFilters(
@@ -149,6 +156,9 @@ function applyFilters(
       return false;
     }
     if (filters.aging && !isAging(row.purchased, now)) return false;
+    if (filters.warrantyExpiring && !isAssetWarrantyExpiring(row.id, now)) {
+      return false;
+    }
     if (searchLower) {
       const haystack = [
         row.id,
