@@ -34,6 +34,12 @@ export const ROUTE_BREADCRUMBS: Record<string, BreadcrumbTrail> = {
     { label: 'Assets', to: '/assets' },
     { label: 'Handover' },
   ],
+  '/handover/quick': [
+    { label: 'Home', to: '/' },
+    { label: 'Assets', to: '/assets' },
+    { label: 'Handover', to: '/handover' },
+    { label: 'Quick handover' },
+  ],
 };
 
 /** Resolve a pathname to a breadcrumb trail. The fallback matches

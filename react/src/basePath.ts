@@ -5,7 +5,7 @@ const ITMountPath = '/it-asset-service-portal/react/';
  * the Azure App Service root.
  */
 export function getPublicBasePath(pathname = window.location.pathname): string {
-  return pathname === ITMountPath || pathname.startsWith(`${ITMountPath}/`)
+  return pathname === ITMountPath || pathname.startsWith(ITMountPath)
     ? ITMountPath
     : '/';
 }
