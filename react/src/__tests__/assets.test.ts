@@ -1,5 +1,7 @@
-import { renderHook } from '@testing-library/react';
+import { renderHook, render, screen, fireEvent } from '@testing-library/react';
+import { createElement, useState } from 'react';
 import { useAssetsData, DEFAULT_FILTERS } from '../components/assets/useAssetsData';
+import AssetFilterRail from '../components/assets/AssetFilterRail';
 import { LOCATION_ALL } from '../types/assets';
 
 const ALL = { status: [], type: [], location: LOCATION_ALL, aging: false } as const;
@@ -36,5 +38,39 @@ describe('useAssetsData', () => {
     const lower = renderHook(() => useAssetsData({ ...ALL, status: [], type: [] }, 'macbook')).result.current;
     expect(upper.filteredCount).toBeGreaterThan(0);
     expect(lower.filteredCount).toBe(upper.filteredCount);
+  });
+
+  it('filters to only InRepair assets when In repair is selected alone in AssetFilterRail', () => {
+    function Harness() {
+      const [filters, setFilters] = useState(DEFAULT_FILTERS);
+      const data = useAssetsData(filters);
+      return createElement(
+        'div',
+        null,
+        createElement(AssetFilterRail, {
+          filters,
+          counts: data.counts,
+          options: data.filterOptions,
+          onChange: setFilters,
+          onClear: () =>
+            setFilters({ status: [], type: [], location: LOCATION_ALL, aging: false }),
+          open: true,
+        }),
+        createElement('span', { 'data-testid': 'count' }, data.filteredCount),
+        createElement(
+          'span',
+          { 'data-testid': 'statuses' },
+          Array.from(new Set(data.filtered.map((r) => r.status))).join(','),
+        ),
+      );
+    }
+
+    render(createElement(Harness));
+    fireEvent.click(screen.getByLabelText(/^In use/i));
+    fireEvent.click(screen.getByLabelText(/^Available/i));
+    fireEvent.click(screen.getByLabelText(/^In repair/i));
+
+    expect(Number(screen.getByTestId('count').textContent)).toBeGreaterThan(0);
+    expect(screen.getByTestId('statuses').textContent).toBe('InRepair');
   });
 });
