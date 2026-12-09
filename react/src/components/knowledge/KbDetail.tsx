@@ -32,6 +32,8 @@ export interface KbDetailProps {
    * visible aside pattern).
    */
   onClose?: () => void;
+  /** Fired when the user activates "Escalate to request". Omit to hide the button. */
+  onEscalate?: (article: KbArticle) => void;
   /**
    * Visual variant. `'panel'` adds a `.kb-detail--panel` modifier so
    * the stylesheet can target the side-panel drawer (sticky right
@@ -57,6 +59,7 @@ const KbDetail: FC<KbDetailProps> = ({
   feedback,
   onFeedback,
   onClose,
+  onEscalate,
   variant = 'aside',
 }) => {
   const rootClassName =
@@ -152,6 +155,17 @@ const KbDetail: FC<KbDetailProps> = ({
             No
           </ButtonComponent>
         </div>
+        {onEscalate ? (
+          <div className="feedback-row">
+            <span>Still not solved?</span>
+            <ButtonComponent
+              cssClass="btn btn--primary btn--sm"
+              onClick={() => onEscalate(article)}
+            >
+              Escalate to request
+            </ButtonComponent>
+          </div>
+        ) : null}
       </article>
     </aside>
   );
