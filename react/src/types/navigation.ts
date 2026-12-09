@@ -27,6 +27,7 @@ export type BreadcrumbTrail = readonly Breadcrumb[];
 export const ROUTE_BREADCRUMBS: Record<string, BreadcrumbTrail> = {
   '/': [{ label: 'Home', to: '/' }, { label: 'Dashboard' }],
   '/assets': [{ label: 'Home', to: '/' }, { label: 'Assets' }],
+  '/asset-history': [{ label: 'Home', to: '/' }, { label: 'Asset history' }],
   '/requests': [{ label: 'Home', to: '/' }, { label: 'Requests' }],
   '/knowledge': [{ label: 'Home', to: '/' }, { label: 'Knowledge' }],
   '/handover': [
