@@ -2,7 +2,7 @@
 // downstream components. Mirrors `src/data/dashboard.json` so the
 // JSON import and the React tree agree on the same vocabulary.
 
-export type KpiId = 'open' | 'sla' | 'aging' | 'handovers';
+export type KpiId = 'open' | 'sla' | 'aging' | 'handovers' | 'warranty';
 
 export type KpiIconVariant = 'info' | 'danger' | 'warning' | 'success';
 
@@ -10,7 +10,8 @@ export type KpiIconName =
   | 'inbox'
   | 'alarm-clock'
   | 'hourglass'
-  | 'file-signature';
+  | 'file-signature'
+  | 'shield-alert';
 
 export interface Kpi {
   id: KpiId;

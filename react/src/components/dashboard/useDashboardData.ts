@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import dashboardFixture from '../../data/dashboard.json';
 import requestsFixture from '../../data/requests.json';
-import type { DashboardFixture } from '../../types/dashboard';
+import assetDetailFixture from '../../data/assetDetail.json';
+import { countWarrantyExpiring } from '../assets/warranty';
+import type { DashboardFixture, Kpi } from '../../types/dashboard';
 import type { RequestsFixture } from '../../types/requests';
 
 /** Number of requests whose SLA chip is flagged at risk. */
@@ -83,9 +85,22 @@ export function useDashboardData(refreshKey: number = 0): UseDashboardDataResult
     // The SLA at risk tile is derived from the live request data
     // rather than the static fixture value.
     const slaAtRisk = countSlaAtRisk(requestsFixture as unknown as RequestsFixture);
-    const kpis = fixture.kpis.map((kpi) =>
-      kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
-    );
+    const warrantyCount = countWarrantyExpiring(assetDetailFixture.details);
+    const kpis: Kpi[] = [
+      ...fixture.kpis.map((kpi) =>
+        kpi.id === 'sla' ? { ...kpi, value: slaAtRisk } : kpi,
+      ),
+      {
+        id: 'warranty',
+        label: 'Warranty expiring',
+        value: warrantyCount,
+        delta: '',
+        note: 'Within the next 30 days',
+        icon: 'shield-alert',
+        iconVariant: 'warning',
+        title: 'Assets whose warranty ends within the next 30 days',
+      },
+    ];
 
     return {
       kpis,

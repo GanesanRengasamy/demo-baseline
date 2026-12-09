@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import assetsFixture from '../../data/assets.json';
+import assetDetailFixture from '../../data/assetDetail.json';
+import { isWarrantyExpiringWithinDays } from './warranty';
 import type {
   Asset,
   AssetFilterOptions,
@@ -48,6 +50,7 @@ export interface AssetFilters {
   type: AssetType[];
   location: LocationSelection;
   aging: boolean;
+  warrantyExpiring: boolean;
 }
 
 /** The unfiltered seed for "Clear" — mirrors the prototype's defaults. */
@@ -56,6 +59,7 @@ export const DEFAULT_FILTERS: AssetFilters = {
   type: [...DEFAULT_TYPE_CHECKED],
   location: LOCATION_ALL,
   aging: false,
+  warrantyExpiring: false,
 };
 
 export interface AssetCounts {
@@ -65,6 +69,8 @@ export interface AssetCounts {
   type: Record<AssetType, number>;
   /** Aging bucket count from the unfiltered fixture (≥ 4 years). */
   aging: number;
+  /** Assets whose warranty ends within the next 30 days. */
+  warrantyExpiring: number;
 }
 
 export interface UseAssetsDataResult {
@@ -97,6 +103,14 @@ function isAging(purchased: string, now: Date): boolean {
   return years >= AGING_YEARS;
 }
 
+function isWarrantyExpiring(id: string, now: Date): boolean {
+  const details = assetDetailFixture.details as Record<
+    string,
+    { warrantyEndsAt?: string } | undefined
+  >;
+  return isWarrantyExpiringWithinDays(details[id]?.warrantyEndsAt, 30, now);
+}
+
 function buildCounts(rows: Asset[], options: AssetFilterOptions): AssetCounts {
   const status = options.status.reduce<Record<AssetStatus, number>>(
     (acc, key) => {
@@ -120,12 +134,14 @@ function buildCounts(rows: Asset[], options: AssetFilterOptions): AssetCounts {
   );
   const now = new Date();
   let aging = 0;
+  let warrantyExpiring = 0;
   for (const row of rows) {
     status[row.status] = (status[row.status] ?? 0) + 1;
     type[row.type] = (type[row.type] ?? 0) + 1;
     if (isAging(row.purchased, now)) aging++;
+    if (isWarrantyExpiring(row.id, now)) warrantyExpiring++;
   }
-  return { status, type, aging };
+  return { status, type, aging, warrantyExpiring };
 }
 
 function applyFilters(
@@ -149,6 +165,9 @@ function applyFilters(
       return false;
     }
     if (filters.aging && !isAging(row.purchased, now)) return false;
+    if (filters.warrantyExpiring && !isWarrantyExpiring(row.id, now)) {
+      return false;
+    }
     if (searchLower) {
       const haystack = [
         row.id,
