@@ -2,6 +2,7 @@ import type { FC, MouseEvent } from 'react';
 import { BookOpen, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import get from 'lodash/get';
+import DOMPurify from 'dompurify';
 import type {
   KbArticle,
   KbCategory,
@@ -119,7 +120,7 @@ const KbDetail: FC<KbDetailProps> = ({
         </div>
         <div className="kb-article__body">
           {article.body.map((paragraph, idx) => (
-            <p key={idx} dangerouslySetInnerHTML={{ __html: paragraph }} />
+            <p key={idx} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(paragraph) }} />
           ))}
         </div>
         <div className="feedback-row">

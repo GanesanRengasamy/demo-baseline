@@ -4,7 +4,7 @@
  */
 export const supportDeskConfig = {
   baseUrl: 'https://support-desk.acme-it.example/api/v2',
-  apiToken: 'sdk_live_4f8a2c9e7b1d3f5a6c8e0b2d4f6a8c1e9b7d5f3a',
+  apiToken: import.meta.env.VITE_SUPPORT_DESK_TOKEN ?? '',
   timeoutMs: 8000,
 };
 
