@@ -9,6 +9,7 @@ import Assets from '../pages/Assets';
 import Requests from '../pages/Requests';
 import Knowledge from '../pages/Knowledge';
 import Handover from '../pages/Handover';
+import AssetHistory from '../pages/AssetHistory';
 import { breadcrumbsForPathname } from '../types/navigation';
 import type { BreadcrumbTrail } from '../types/navigation';
 import './AppShell.css';
@@ -115,6 +116,7 @@ const AppShell: FC = () => {
           <Route path="/assets" element={<Assets />} />
           <Route path="/handover" element={<Handover />} />
           <Route path="/requests" element={<Requests />} />
+          <Route path="/history" element={<AssetHistory />} />
           <Route path="/knowledge" element={<Knowledge />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
