@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { FC } from 'react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
-import { BookOpen, MousePointerClick } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BookOpen, CheckCircle2, MousePointerClick, X } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import KbCategoryRail from '../components/knowledge/KbCategoryRail';
 import KbToolbar from '../components/knowledge/KbToolbar';
@@ -9,7 +10,10 @@ import KbGrid from '../components/knowledge/KbGrid';
 import KbDetail from '../components/knowledge/KbDetail';
 import KbToast from '../components/knowledge/KbToast';
 import useKnowledgeData from '../components/knowledge/useKnowledgeData';
-import type { KbCategoryId, KbFeedback } from '../types/knowledge';
+import KbEscalateDialog from '../components/knowledge/KbEscalateDialog';
+import { useRequestsData } from '../components/requests/useRequestsData';
+import { DEFAULT_NEW_REQUEST } from '../types/requests';
+import type { KbArticle, KbCategoryId, KbFeedback } from '../types/knowledge';
 import type { Toast } from '../types/dashboard';
 import './Dashboard.css';
 import '../components/knowledge/knowledge.css';
@@ -44,6 +48,10 @@ const Knowledge: FC = () => {
    *  row is clicked. The selection in the hook is preserved so
    *  re-clicking the same row re-opens the panel. */
   const [panelDismissed, setPanelDismissed] = useState<boolean>(true);
+
+  const [escalateTarget, setEscalateTarget] = useState<KbArticle | null>(null);
+  const [escalated, setEscalated] = useState<{ id: string } | null>(null);
+  const { addRequest } = useRequestsData();
 
   const data = useKnowledgeData();
   const {
@@ -134,6 +142,24 @@ const Knowledge: FC = () => {
     [recordFeedback, showToast, dismissToast],
   );
 
+  const handleEscalate = useCallback((article: KbArticle) => {
+    setEscalateTarget(article);
+  }, []);
+
+  const handleEscalateCancel = useCallback(() => {
+    setEscalateTarget(null);
+  }, []);
+
+  const handleEscalateConfirm = useCallback(() => {
+    if (!escalateTarget) return;
+    const created = addRequest({
+      ...DEFAULT_NEW_REQUEST,
+      title: `Knowledge: ${escalateTarget.title}`.slice(0, 80),
+    });
+    setEscalateTarget(null);
+    setEscalated({ id: created.id });
+  }, [escalateTarget, addRequest]);
+
   const handleRequestArticle = useCallback(() => {
     showToast({
       kind: 'info',
@@ -223,6 +249,7 @@ const Knowledge: FC = () => {
             feedback={feedback}
             onFeedback={handleFeedback}
             onClose={handleClosePanel}
+            onEscalate={handleEscalate}
             variant="panel"
           />
         ) : null}
@@ -235,7 +262,40 @@ const Knowledge: FC = () => {
           onClick={handleClosePanel}
         />
       ) : null}
+      <KbEscalateDialog
+        article={escalateTarget}
+        onConfirm={handleEscalateConfirm}
+        onCancel={handleEscalateCancel}
+      />
       <div className="kb-toast-stack">
+        {escalated ? (
+          <div
+            className="dashboard-toast dashboard-toast--success"
+            role="status"
+            aria-live="polite"
+            data-testid="kb-escalated"
+          >
+            <span className="dashboard-toast__icon" aria-hidden="true">
+              <CheckCircle2 size={20} strokeWidth={1.75} />
+            </span>
+            <div className="dashboard-toast__body">
+              <div className="dashboard-toast__title">Request created</div>
+              <div className="dashboard-toast__text">
+                <Link to={`/requests?id=${escalated.id}`}>
+                  View request {escalated.id}
+                </Link>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              aria-label="Dismiss message"
+              onClick={() => setEscalated(null)}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
         <KbToast toast={toast} onDismiss={dismissToast} />
       </div>
     </>
