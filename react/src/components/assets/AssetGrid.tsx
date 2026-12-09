@@ -137,6 +137,8 @@ export interface AssetGridProps {
    * grid does NOT navigate anywhere on its own.
    */
   onRowClick?: (asset: Asset) => void;
+  /** Fired when the selected rows change (bulk actions). */
+  onSelectionChange?: (rows: Asset[]) => void;
   /**
    * Fired when the user double-clicks a row. Mirrors the
    * single-click affordance for keyboard activation (`Enter` on
@@ -198,6 +200,7 @@ const AssetGrid: FC<AssetGridProps> = ({
   onFiltersToggle,
   onRowClick,
   onRowDoubleClick,
+  onSelectionChange,
 }) => {
   const gridRef = useRef<GridComponent | null>(null);
 
@@ -416,7 +419,9 @@ const AssetGrid: FC<AssetGridProps> = ({
         cssClass="asset-grid"
         gridLines="None"
         enableHeaderFocus
-        selectionSettings={{ mode: 'Row', enableSimpleMultiRowSelection: false }}
+        selectionSettings={{ mode: 'Row', type: 'Multiple', enableSimpleMultiRowSelection: true }}
+        rowSelected={() => onSelectionChange?.(gridRef.current?.getSelectedRecords() as Asset[])}
+        rowDeselected={() => onSelectionChange?.(gridRef.current?.getSelectedRecords() as Asset[])}
         // recordClick={handleRecordClick}
         // recordDoubleClick={handleRecordDoubleClick}
         height={'100%'}
